@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Línea de Tiempo · Congreso NEXT 2026</title>
+  <style>
+    :root{--bg:#0b1220;--bg2:#111a2e;--surface:#141f35;--surface2:#192742;--text:#e8eef8;--muted:#9fb0c9;--line:#243754;--accent:#e05a47;--accent2:#ff8a65;--teal:#3dd6c3;--gold:#f5c451;--shadow:0 20px 60px rgba(0,0,0,.28);--radius:20px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,rgba(224,90,71,.18),transparent 60%),radial-gradient(900px 500px at 100% 0,rgba(61,214,195,.12),transparent 55%),var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+    .hero{padding:56px 0 32px;position:relative}
+    .hero-inner{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+    .eyebrow::before{content:"";width:32px;height:2px;background:var(--teal);border-radius:2px}
+    h1{font-size:clamp(2.2rem,5.6vw,4.5rem);line-height:.98;letter-spacing:-.04em;font-weight:800;max-width:820px}
+    h1 .hl{color:var(--accent2)}
+    .hero p{margin-top:20px;max-width:720px;color:var(--muted);font-size:1.02rem}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .meta-chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:10px 14px;border-radius:999px;font-size:.82rem;color:#d7e3f3}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(90px,1fr));gap:12px}
+    .stat{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:18px;text-align:center;backdrop-filter:blur(6px)}
+    .stat strong{display:block;font-size:2rem;line-height:1;color:#fff;letter-spacing:-.04em}
+    .stat span{display:block;margin-top:6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+    .nav-days{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0 32px;position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 30%,rgba(11,18,32,.85) 100%);backdrop-filter:blur(10px)}
+    .nav-days a{text-decoration:none;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:.84rem;font-weight:600;color:#dce7f5;transition:.2s}
+    .nav-days a:hover{background:rgba(224,90,71,.18);border-color:rgba(224,90,71,.45);color:#fff}
+    .timeline{padding:8px 0 64px}
+    .day{margin-bottom:34px}
+    .day-head{display:flex;align-items:center;gap:18px;margin-bottom:20px;padding-top:8px}
+    .day-badge{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,var(--accent),#b83a2b);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(224,90,71,.35);flex:0 0 auto}
+    .day-num{font-size:1.9rem;font-weight:800;line-height:1}
+    .day-mon{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;opacity:.9}
+    .day-kicker{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+    .day-title{font-size:clamp(1.5rem,2.7vw,2.2rem);letter-spacing:-.03em;line-height:1.1}
+    .day-sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+    .events{display:flex;flex-direction:column;gap:16px;position:relative}
+    .events::before{content:"";position:absolute;left:108px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,rgba(61,214,195,.5),rgba(36,55,84,.2));border-radius:2px}
+    .card{display:grid;grid-template-columns:90px minmax(0,1fr) 280px;gap:0;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.12);position:relative}
+    .card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--teal),transparent);opacity:.7}
+    .card-left{padding:24px 0 24px 20px;position:relative}
+    .time{font-size:.95rem;font-weight:800;color:#fff;letter-spacing:-.02em}
+    .time span{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-top:2px}
+    .time span::before{content:"a "}
+    .line-dot{position:absolute;left:81px;top:30px;width:14px;height:14px;background:var(--bg2);border:3px solid var(--teal);border-radius:50%;box-shadow:0 0 0 5px rgba(61,214,195,.12);z-index:2}
+    .card-body{padding:24px 28px 24px 34px;min-width:0}
+    .card-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+    .pill{font-size:.67rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+    .pill.conf{background:rgba(224,90,71,.16);color:#ffb4a8;border:1px solid rgba(224,90,71,.25)}
+    .pill.taller{background:rgba(61,214,195,.14);color:#9af0e4;border:1px solid rgba(61,214,195,.25)}
+    .place{font-size:.78rem;color:var(--muted)}
+    .place::before{content:"📍 ";font-size:.72rem}
+    .card-title{font-size:1.2rem;line-height:1.35;letter-spacing:-.02em;font-weight:700;margin-bottom:18px;max-width:720px}
+    .speaker{display:flex;align-items:center;gap:14px}
+    .speaker-photo{width:64px;height:64px;border-radius:18px;object-fit:cover;background:#243754;border:2px solid rgba(255,255,255,.08);flex:0 0 auto}
+    .speaker-fallback{display:grid;place-items:center;color:#8da1be}
+    .speaker-fallback svg{width:30px;height:30px}
+    .speaker-role{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+    .speaker-name{font-size:.98rem;font-weight:600;color:#f0f4fb}
+    .card-evidence{padding:16px;border-left:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.08);display:flex}
+    .evidence{position:relative;display:block;width:100%;min-height:190px;border-radius:14px;overflow:hidden;background:#0d1728;border:1px solid rgba(255,255,255,.06);text-decoration:none}
+    .evidence img{width:100%;height:100%;min-height:190px;object-fit:cover;transition:transform .35s ease}
+    a.evidence:hover img{transform:scale(1.03)}
+    .ev-tag{position:absolute;left:10px;bottom:10px;background:rgba(11,18,32,.72);backdrop-filter:blur(6px);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+    .no-evidence{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);min-height:190px}
+    .no-ev-icon{font-size:1.8rem;margin-bottom:10px;filter:grayscale(.2)}
+    .no-ev-title{font-size:.82rem;font-weight:700;color:#d7e2f0;margin-bottom:6px}
+    .no-ev-text{font-size:.74rem;line-height:1.5;max-width:220px}
+    .footer{padding:28px 0 48px;color:var(--muted);font-size:.82rem;border-top:1px solid rgba(255,255,255,.07)}
+    .footer a{color:#cfe0f5;text-decoration-color:rgba(207,224,245,.35)}
+    .footer p+p{margin-top:8px}
+    @media (max-width:1020px){.card{grid-template-columns:86px minmax(0,1fr)}.card-evidence{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.06)}.evidence,.evidence img,.no-evidence{min-height:240px}.events::before{bottom:260px}}
+    @media (max-width:720px){.wrap{width:min(100% - 24px,1200px)}.hero{padding-top:40px}.hero-inner{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(3,1fr)}.nav-days{top:0;padding:8px 0 20px}.events::before{left:22px}.card{grid-template-columns:1fr}.card-left{padding:18px 18px 0 42px}.line-dot{left:15px;top:22px}.card-body{padding:14px 18px 20px 42px}.card-evidence{padding:0 18px 18px 42px;border-top:0;background:transparent}.evidence,.evidence img,.no-evidence{min-height:210px}.day-head{gap:14px}.day-badge{width:62px;height:62px;border-radius:18px}.day-num{font-size:1.6rem}}
+    @media print{:root{--bg:#fff;--bg2:#fff;--surface:#fff;--text:#111;--muted:#555;--line:#ddd}body{background:#fff;color:#111}.nav-days{position:static}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}.evidence img{min-height:160px}a[href]::after{content:""} .reveal{opacity:1!important;transform:none!important}}
+    /* dynamic */
+    .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--accent2));z-index:9999;box-shadow:0 0 12px rgba(61,214,195,.6);transition:width .08s linear}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease,box-shadow .25s ease,border-color .25s ease}.reveal.visible{opacity:1;transform:translateY(0)}.card.reveal.visible:hover{transform:translateY(-4px)}
+    .reflection{padding:18px 0 10px}
+    .section-label{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}.section-label::before{content:"";width:28px;height:2px;background:var(--teal);border-radius:2px}
+    .section-title{font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
+    .section-desc{color:var(--muted);max-width:760px;margin-bottom:24px}
+    .ref-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .ref-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.12);position:relative;overflow:hidden}
+    .ref-card::after{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(61,214,195,.18),transparent 70%);pointer-events:none}
+    .ref-card.goal::after{background:radial-gradient(circle,rgba(224,90,71,.2),transparent 70%)}
+    .ref-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px;background:rgba(61,214,195,.12);border:1px solid rgba(61,214,195,.2)}
+    .ref-card.goal .ref-icon{background:rgba(224,90,71,.14);border-color:rgba(224,90,71,.25)}
+    .ref-card h3{font-size:1.05rem;margin-bottom:10px;letter-spacing:-.02em}
+    .ref-card p,.ref-card li{color:#d7e3f3;font-size:.92rem;line-height:1.7}
+    .ref-card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .ref-card li{padding-left:18px;position:relative}
+    .ref-card li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(61,214,195,.12)}
+    .ref-card.goal li::before{background:var(--accent2);box-shadow:0 0 0 4px rgba(255,138,101,.12)}
+    .interest-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+    .interest-tags span{padding:8px 12px;border-radius:999px;font-size:.76rem;font-weight:600;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#dce8f7}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+    .controls .label{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+    .filter-btn{appearance:none;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#dce7f5;padding:9px 14px;border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s}
+    .filter-btn:hover{background:rgba(61,214,195,.1);border-color:rgba(61,214,195,.35)}
+    .filter-btn.active{background:linear-gradient(135deg,rgba(224,90,71,.28),rgba(224,90,71,.12));border-color:rgba(224,90,71,.5);color:#fff}
+    .day.hidden,.card.hidden{display:none!important}
+    .nav-days a.active{background:rgba(224,90,71,.18);border-color:rgba(224,90,71,.45);color:#fff}
+    .card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.22);border-color:rgba(61,214,195,.2)}
+    .stat strong{transition:transform .3s ease}.stat:hover strong{transform:scale(1.06)}
+    @media (max-width:980px){.ref-grid{grid-template-columns:1fr}}
+    @media (max-width:720px){.controls{gap:8px}.filter-btn{font-size:.78rem;padding:8px 12px}}
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">2.º Congreso Internacional NEXT · UTXJ 2026</p>
+        <h1>Línea de tiempo de mi <span class="hl">experiencia</span></h1>
+        <p>Recorrido cronológico por las conferencias y talleres que formaron parte de mi participación en el congreso, del lunes 23 al viernes 27 de noviembre de 2026. Cada actividad incluye ponente, fotografía y evidencia.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">📅 23–27 de noviembre de 2026</span>
+          <span class="meta-chip">📍 Xicotepec de Juárez, Puebla</span>
+          <span class="meta-chip">🎓 Universidad Tecnológica de Xicotepec de Juárez</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>23</strong><span>Actividades</span></div>
+        <div class="stat"><strong>5</strong><span>Días</span></div>
+        <div class="stat"><strong>22</strong><span>Conferencias</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="wrap nav-days" aria-label="Ir al día">
+    <a href="#day-1">Lun 23</a><a href="#day-2">Mar 24</a><a href="#day-3">Mié 25</a><a href="#day-4">Jue 26</a><a href="#day-5">Vie 27</a>
+  </nav>
+
+  <section class="wrap reflection reveal" id="reflexion">
+    <p class="section-label">Reflexión personal</p>
+    <h2 class="section-title">Conclusiones, intereses y metas</h2>
+    <p class="section-desc">Una síntesis de lo que me dejó el Congreso NEXT 2026 y cómo pienso aplicar estos aprendizajes en mi formación académica y en proyectos futuros.</p>
+    <div class="ref-grid">
+      <article class="ref-card">
+        <div class="ref-icon">💡</div>
+        <h3>Conclusiones</h3>
+        <p>El congreso NEXT 2026 me permitió comprender que la tecnología actual no solo se trata de programar, sino de crear soluciones útiles, seguras y responsables. Las conferencias y el taller reforzaron la importancia de la inteligencia artificial, la seguridad informática, el análisis de datos y el desarrollo de software en contextos reales, así como la necesidad de seguir aprendiendo para adaptarme a los cambios del área.</p>
+      </article>
+      <article class="ref-card">
+        <div class="ref-icon">🎯</div>
+        <h3>Puntos de interés</h3>
+        <div class="interest-tags">
+          <span>Inteligencia Artificial</span>
+          <span>PLN y LLMs</span>
+          <span>Ciberseguridad</span>
+          <span>Ingeniería social</span>
+          <span>Machine Learning en salud</span>
+          <span>Análisis de datos</span>
+          <span>Desarrollo de software</span>
+          <span>BigQuery y SQL</span>
+          <span>Innovación tecnológica</span>
+        </div>
+      </article>
+      <article class="ref-card goal">
+        <div class="ref-icon">🚀</div>
+        <h3>Meta personal</h3>
+        <ul>
+          <li>Desarrollar una <strong>API híbrida</strong> que conecte bases de datos con <strong>MongoDB</strong> y <strong>PostgreSQL</strong>, integrando lo mejor de los modelos NoSQL y relacional.</li>
+          <li>Aplicar los conocimientos adquiridos en el congreso durante lo que resta del cuatrimestre y en los siguientes, fortaleciendo mis habilidades en desarrollo, datos e inteligencia artificial.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap controls reveal" aria-label="Filtros de la línea de tiempo">
+    <span class="label">Filtrar:</span>
+    <button class="filter-btn active" data-filter="all" type="button">Todas</button>
+    <button class="filter-btn" data-filter="conf" type="button">Conferencias</button>
+    <button class="filter-btn" data-filter="taller" type="button">Talleres</button>
+    <button class="filter-btn" data-filter="day-1" type="button">Lunes</button>
+    <button class="filter-btn" data-filter="day-2" type="button">Martes</button>
+    <button class="filter-btn" data-filter="day-3" type="button">Miércoles</button>
+    <button class="filter-btn" data-filter="day-4" type="button">Jueves</button>
+    <button class="filter-btn" data-filter="day-5" type="button">Viernes</button>
+  </div>
+
+  <main class="wrap timeline" id="timelineMain">
+<section class="day" id="day-1">
+      <div class="day-head">
+        <div class="day-badge"><span class="day-num">23</span><span class="day-mon">Nov</span></div>
+        <div>
+          <p class="day-kicker">Día 1 · Congreso NEXT 2026</p>
+          <h2 class="day-title">Lunes 23 de noviembre</h2>
+          <p class="day-sub">8 actividades</p>
+        </div>
+      </div>
+      <div class="events">        <article class="card">
+          <div class="card-left">
+            <div class="time">09:00<span>10:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">De las Palabras a la Inteligencia Artificial: PLN en Español</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793044099/Dr_Victor_Giovanni_Morales_Trujillo_vhfoat.jpg" alt="Foto de Dr. Victor Giovanni Morales Trujillo" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dr. Victor Giovanni Morales Trujillo</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1RqtHuNUv9dGX6V0BxcCYk2yZM3o6dve7&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1RqtHuNUv9dGX6V0BxcCYk2yZM3o6dve7&amp;sz=w1200" alt="Evidencia: De las Palabras a la Inteligencia Artificial: PLN en Español" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">10:00<span>11:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793050132/Dra._Yenny_Villuendas-Rey_kmb573.jpg" alt="Foto de Dra. Yenny Villuendas-Rey" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dra. Yenny Villuendas-Rey</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1nLZCnYzms0TwQqMPVgL3m-LkGVKhJzf9&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1nLZCnYzms0TwQqMPVgL3m-LkGVKhJzf9&amp;sz=w1200" alt="Evidencia: Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">11:00<span>12:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793049113/Mtra._Erika_Vilches_Gonza%CC%81lez_ragcjm.jpg" alt="Foto de Mtra. Erika Vilches González" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Mtra. Erika Vilches González</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1Aarin-NcLEw5sN8lK_yIYuDmzGHTR2vB&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1Aarin-NcLEw5sN8lK_yIYuDmzGHTR2vB&amp;sz=w1200" alt="Evidencia: No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">13:00<span>14:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">Hackeando Mentes: La ingeniería Social y su impacto en México</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1795129074/MGTI_Ricardo_Luis_Ignacio_S%C3%A1nchez_kpr6oe.jpg" alt="Foto de MGTI Ricardo Luis Ignacio Sánchez" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">MGTI Ricardo Luis Ignacio Sánchez</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1iqrG3-HIhzeqTWWbHKrwxHsFi5Z-j03T&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1iqrG3-HIhzeqTWWbHKrwxHsFi5Z-j03T&amp;sz=w1200" alt="Evidencia: Hackeando Mentes: La ingeniería Social y su impacto en México" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">14:00<span>15:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793134758/Dr_H%C3%A9ctor_Manuel_P%C3%A9rez_Urbina_ug4fxh.jpg" alt="Foto de Dr. Héctor Manuel Pérez Urbina" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dr. Héctor Manuel Pérez Urbina</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1briMCTOivxUuCEwrYYSSeA-72XNfhHeh&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1briMCTOivxUuCEwrYYSSeA-72XNfhHeh&amp;sz=w1200" alt="Evidencia: Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">15:00<span>16:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">IA en entornos de desarrollo reales</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793045746/Ing._Irving_Jahir_Ramirez_Flores_bhreew.png" alt="Foto de I.S.C Irving Jahir Ramírez Flores" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">I.S.C Irving Jahir Ramírez Flores</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1KVYt1jtZ64jCozNgycNzGoGGVdBSnRSS&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1KVYt1jtZ64jCozNgycNzGoGGVdBSnRSS&amp;sz=w1200" alt="Evidencia: IA en entornos de desarrollo reales" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">16:00<span>17:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793049418/Mtro._Alexander_Agudelo_Cardenas_j8uxav.png" alt="Foto de Mtro. Alexander Agudelo Cardenas" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Mtro. Alexander Agudelo Cardenas</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=141i1QBTCNIFFLBxq1iZdhcc_ESn7U6TX&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=141i1QBTCNIFFLBxq1iZdhcc_ESn7U6TX&amp;sz=w1200" alt="Evidencia: Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">17:00<span>18:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Conferencia Virtual</span>
+            </div>
+            <h3 class="card-title">Análisis de datos para la toma de decisiones estratégicas</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793049722/Dra_Lesly_Katherin_Herrera_Riveros_tcnvoz.png" alt="Foto de Dra. Lesly Katherin Herrera Riveros" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dra. Lesly Katherin Herrera Riveros</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1jTwSShbLi3LE8kpkVDVpxBSU0bEgIgO-&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1jTwSShbLi3LE8kpkVDVpxBSU0bEgIgO-&amp;sz=w1200" alt="Evidencia: Análisis de datos para la toma de decisiones estratégicas" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>      </div>
+    </section><section class="day" id="day-2">
+      <div class="day-head">
+        <div class="day-badge"><span class="day-num">24</span><span class="day-mon">Nov</span></div>
+        <div>
+          <p class="day-kicker">Día 2 · Congreso NEXT 2026</p>
+          <h2 class="day-title">Martes 24 de noviembre</h2>
+          <p class="day-sub">1 actividad</p>
+        </div>
+      </div>
+      <div class="events">        <article class="card">
+          <div class="card-left">
+            <div class="time">09:30<span>10:30</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">Qué nadie robe tu sonrisa</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1791215280/p52_aflwzl.jpg" alt="Foto de Francisco Xavier Callejas Ramírez" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Francisco Xavier Callejas Ramírez</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1AJm1hEanjb0cpu9mRNpMg1TyIf-itPp5&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1AJm1hEanjb0cpu9mRNpMg1TyIf-itPp5&amp;sz=w1200" alt="Evidencia: Qué nadie robe tu sonrisa" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>      </div>
+    </section><section class="day" id="day-3">
+      <div class="day-head">
+        <div class="day-badge"><span class="day-num">25</span><span class="day-mon">Nov</span></div>
+        <div>
+          <p class="day-kicker">Día 3 · Congreso NEXT 2026</p>
+          <h2 class="day-title">Miércoles 25 de noviembre</h2>
+          <p class="day-sub">6 actividades</p>
+        </div>
+      </div>
+      <div class="events">        <article class="card">
+          <div class="card-left">
+            <div class="time">09:00<span>09:50</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Centro Cultural Xicotepec</span>
+            </div>
+            <h3 class="card-title">Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793057144/Dr._Juan_Carlos_Gonz%C3%A1lez_Islas_1_qaucdr.png" alt="Foto de Dr. Juan Carlos González Islas" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dr. Juan Carlos González Islas</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1XcoCrvnv58cPIjTzcAKXTbgEEjTZlGZr&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1XcoCrvnv58cPIjTzcAKXTbgEEjTZlGZr&amp;sz=w1200" alt="Evidencia: Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">09:50<span>10:40</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Centro Cultural Xicotepec</span>
+            </div>
+            <h3 class="card-title">Estado Actual de la Inteligencia Artificial</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793057488/Dr._F%C3%A9lix_Agust%C3%ADn_Castro_Espinoza_hswb6k.jpg" alt="Foto de Dr. Felix Agustín Castro Espinoza" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dr. Felix Agustín Castro Espinoza</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1p6jMj6vUNGBgIEmzmkVZA0dQ1rG8YrFz&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1p6jMj6vUNGBgIEmzmkVZA0dQ1rG8YrFz&amp;sz=w1200" alt="Evidencia: Estado Actual de la Inteligencia Artificial" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">10:40<span>11:30</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Centro Cultural Xicotepec</span>
+            </div>
+            <h3 class="card-title">Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793295763/Ing._Sergio_Cruz_Molina_1_kjtwq1.jpg" alt="Foto de Ing. Sergio Cruz Molina" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Ing. Sergio Cruz Molina</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1rEfXaE_Pqk6wBQ_kP0m4GNs0pqaFdvzR&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1rEfXaE_Pqk6wBQ_kP0m4GNs0pqaFdvzR&amp;sz=w1200" alt="Evidencia: Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">12:00<span>12:50</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Centro Cultural Xicotepec</span>
+            </div>
+            <h3 class="card-title">Machine Learning: aplicaciones en la salud</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793998798/Dra._Abril_Valeria_Uriarte_Arcia_zyd5y4.jpg" alt="Foto de Dra. Abril Valeria Uriarte Arcia" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dra. Abril Valeria Uriarte Arcia</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=11mK1pH8Op14YAu4yCyipCNcmtTBg1aRh&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=11mK1pH8Op14YAu4yCyipCNcmtTBg1aRh&amp;sz=w1200" alt="Evidencia: Machine Learning: aplicaciones en la salud" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">12:50<span>13:40</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Centro Cultural Xicotepec</span>
+            </div>
+            <h3 class="card-title">La transición hacia el diagnóstico Médico Aumentado por IA</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793421604/Dr._Antonio_Alarc%C3%B3n_Paredes_uejicr.jpg" alt="Foto de Dr. Antonio Alarcón Paredes" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dr. Antonio Alarcón Paredes</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1w7kcqVWBb7WWgYkA-u0Zd9cmcj4fRSVe&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1w7kcqVWBb7WWgYkA-u0Zd9cmcj4fRSVe&amp;sz=w1200" alt="Evidencia: La transición hacia el diagnóstico Médico Aumentado por IA" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">13:40<span>14:30</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Centro Cultural Xicotepec</span>
+            </div>
+            <h3 class="card-title">Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793996745/Dr._El%C3%ADas_Jes%C3%BAs_Ventura_Molina_xofsjv.jpg" alt="Foto de Dr. Elías Jesús Ventura Molina" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Dr. Elías Jesús Ventura Molina</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <div class="evidence no-evidence"><div class="no-ev-icon">📷</div><p class="no-ev-title">Sin evidencia fotográfica</p><p class="no-ev-text">Conferencia no realizada; no se cuenta con evidencia fotográfica.</p></div>
+          </div>
+        </article>      </div>
+    </section><section class="day" id="day-4">
+      <div class="day-head">
+        <div class="day-badge"><span class="day-num">26</span><span class="day-mon">Nov</span></div>
+        <div>
+          <p class="day-kicker">Día 4 · Congreso NEXT 2026</p>
+          <h2 class="day-title">Jueves 26 de noviembre</h2>
+          <p class="day-sub">1 actividad</p>
+        </div>
+      </div>
+      <div class="events">        <article class="card">
+          <div class="card-left">
+            <div class="time">07:00<span>11:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill taller">Taller</span>
+              <span class="place">Laboratorio de cómputo 3 - TI</span>
+            </div>
+            <h3 class="card-title">Conociendo BigQuery y SQL en la nube</h3>
+            <div class="speaker">
+              <div class="speaker-photo speaker-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
+              <div class="speaker-meta">
+                <p class="speaker-role">Tallerista</p>
+                <p class="speaker-name">Ing. Angel Ivan Perez Morales</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=18TAwEYARHTb7vk0ztvu1ObZuWK7bsdv2&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=18TAwEYARHTb7vk0ztvu1ObZuWK7bsdv2&amp;sz=w1200" alt="Evidencia: Conociendo BigQuery y SQL en la nube" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>      </div>
+    </section><section class="day" id="day-5">
+      <div class="day-head">
+        <div class="day-badge"><span class="day-num">27</span><span class="day-mon">Nov</span></div>
+        <div>
+          <p class="day-kicker">Día 5 · Congreso NEXT 2026</p>
+          <h2 class="day-title">Viernes 27 de noviembre</h2>
+          <p class="day-sub">7 actividades</p>
+        </div>
+      </div>
+      <div class="events">        <article class="card">
+          <div class="card-left">
+            <div class="time">09:00<span>10:30</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">EL FRENÓN</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1795285940/Duilio_Carrillo_3_ps1w8l.jpg" alt="Foto de Duilio Jared Carrillo González" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Duilio Jared Carrillo González</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1bMadbYPsMXbXwTT-fF-J4gWNwg6pBOS-&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1bMadbYPsMXbXwTT-fF-J4gWNwg6pBOS-&amp;sz=w1200" alt="Evidencia: EL FRENÓN" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">10:30<span>11:10</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">IA- ¿tú sabes?</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793058318/Lic._Ra%C3%BAl_Eduardo_Gonzalez_Argote_b9sc4b.png" alt="Foto de L.S.C.A. Raúl Eduardo Gonzalez Argote" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">L.S.C.A. Raúl Eduardo Gonzalez Argote</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1VRHluD1As2YjIAVstrpQQQ2eYS2R91HW&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1VRHluD1As2YjIAVstrpQQQ2eYS2R91HW&amp;sz=w1200" alt="Evidencia: IA- ¿tú sabes?" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">11:10<span>11:50</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793135385/Ing.Fernando_Aguilar_zkn5fi.jpg" alt="Foto de Ing. Fernando Alberto Aguilar Cano" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Ing. Fernando Alberto Aguilar Cano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1EoJmJ1xFPzdrxowf49AepGz2GCdWaB0c&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1EoJmJ1xFPzdrxowf49AepGz2GCdWaB0c&amp;sz=w1200" alt="Evidencia: Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">12:45<span>13:30</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">¿De qué escuela vienes?</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793899512/Ing._Rodolfo_J._Cuevas_Cabrera_djiofs.png" alt="Foto de I.T.I.C  Rodolfo J. Cuevas Cabrera" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">I.T.I.C  Rodolfo J. Cuevas Cabrera</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1RfxoWHunvahtZjrm-hiGY4_2OE9UZBiQ&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1RfxoWHunvahtZjrm-hiGY4_2OE9UZBiQ&amp;sz=w1200" alt="Evidencia: ¿De qué escuela vienes?" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">13:30<span>14:15</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">Del Código al Dato: Construyendo la Tecnología del Futuro</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1793994799/ISC_Uriel_Leal_Romero_-_Innovattia_tr9bji.png" alt="Foto de Ing. Uriel Arturo Leal Romero" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">Ing. Uriel Arturo Leal Romero</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1GaDF8Q03kEBqn3nigLc86wCkF62oXpyg&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1GaDF8Q03kEBqn3nigLc86wCkF62oXpyg&amp;sz=w1200" alt="Evidencia: Del Código al Dato: Construyendo la Tecnología del Futuro" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">14:15<span>15:00</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">Más Allá del Producto: Personas, Procesos e Innovación</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1794860261/ITIC_Edith_Calva_Pacheco_-_Innovattia_kcuxge.png" alt="Foto de I.T.I.C. Edith Calva Pacheco" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">I.T.I.C. Edith Calva Pacheco</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1BIlaTH5TEsVf4-wLu3N2-jGe5UyYEKsj&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1BIlaTH5TEsVf4-wLu3N2-jGe5UyYEKsj&amp;sz=w1200" alt="Evidencia: Más Allá del Producto: Personas, Procesos e Innovación" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>        <article class="card">
+          <div class="card-left">
+            <div class="time">15:00<span>15:45</span></div>
+            <div class="line-dot"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="pill conf">Conferencia Magistral</span>
+              <span class="place">Cancha techada de la UTXJ</span>
+            </div>
+            <h3 class="card-title">Ecosistemas Digitales</h3>
+            <div class="speaker">
+              <img class="speaker-photo" src="https://res.cloudinary.com/ueqhik43/image/upload/v1794860427/MBA_Perla_Salcedo_Sanchez_-_Innovattia_rga9k4.png" alt="Foto de M.B.A. Perla Salcedo Sánchez" loading="lazy" referrerpolicy="no-referrer">
+              <div class="speaker-meta">
+                <p class="speaker-role">Ponente</p>
+                <p class="speaker-name">M.B.A. Perla Salcedo Sánchez</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-evidence">
+            <a class="evidence" href="https://drive.google.com/thumbnail?id=1MJogQG7lELmzB2-rjwZ0tK4VqDRLE-DF&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1MJogQG7lELmzB2-rjwZ0tK4VqDRLE-DF&amp;sz=w1200" alt="Evidencia: Ecosistemas Digitales" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
+          </div>
+        </article>      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Evidencias fotográficas: <a href="https://drive.google.com/drive/folders/1yCcBD3l4__XLqbWWJ58dR1q5_HArp1ME?usp=sharing" target="_blank" rel="noopener noreferrer">Carpeta de Google Drive</a>. Cronograma de actividades: <a href="https://www.congresos-utxj.online/mi-boleto/f42eceda30c4db84121a1ebfd652221d70d0b3a307741998639ae47f664a03cd" target="_blank" rel="noopener noreferrer">Mi boleto NEXT 2026</a>.</p>
+    <p>Nota: la última conferencia magistral del miércoles 25 de noviembre (“Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva”) no se realizó, por lo que no cuenta con evidencia fotográfica.</p>
+  </footer>
+  <script>
+    (() => {
+      const progress = document.getElementById('scrollProgress');
+      const onScroll = () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      };
+      document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+      // Reveal on scroll
+      const revealTargets = document.querySelectorAll('.reflection, .ref-card, .day-head, .card, .controls, .footer');
+      revealTargets.forEach(el => el.classList.add('reveal'));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, {threshold: 0.12});
+      revealTargets.forEach(el => io.observe(el));
+
+      // Animated counters
+      const counters = document.querySelectorAll('.hero-stats .stat strong');
+      const animateCounter = (el) => {
+        const target = parseInt(el.textContent, 10) || 0;
+        let n = 0; const step = Math.max(1, Math.ceil(target / 30));
+        const tick = () => { n = Math.min(target, n + step); el.textContent = n; if (n < target) requestAnimationFrame(tick); };
+        tick();
+      };
+      const statsObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('strong').forEach(animateCounter); statsObs.unobserve(e.target); } });
+      }, {threshold:0.4});
+      const stats = document.querySelector('.hero-stats'); if (stats) statsObs.observe(stats);
+
+      // Filters
+      const buttons = document.querySelectorAll('.filter-btn');
+      const days = document.querySelectorAll('.day');
+      const cards = document.querySelectorAll('.card');
+      function applyFilter(filter) {
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+        if (filter === 'all') {
+          days.forEach(d => d.classList.remove('hidden'));
+          cards.forEach(c => c.classList.remove('hidden'));
+        } else if (filter.startsWith('day-')) {
+          days.forEach(d => d.classList.toggle('hidden', d.id !== filter));
+          cards.forEach(c => c.classList.remove('hidden'));
+        } else {
+          days.forEach(d => d.classList.remove('hidden'));
+          cards.forEach(c => {
+            const isTaller = !!c.querySelector('.pill.taller');
+            const show = filter === 'taller' ? isTaller : !isTaller;
+            c.classList.toggle('hidden', !show);
+          });
+          days.forEach(d => {
+            const visible = d.querySelectorAll('.card:not(.hidden)').length;
+            d.classList.toggle('hidden', visible === 0);
+          });
+        }
+        // re-reveal visible items
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.95) el.classList.add('visible');
+        });
+      }
+      buttons.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+
+      // Active nav on scroll
+      const navLinks = document.querySelectorAll('.nav-days a');
+      const navObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+          }
+        });
+      }, {rootMargin:'-20% 0px -70% 0px', threshold:0});
+      days.forEach(d => navObs.observe(d));
+    })();
+  </script>
+</body>
+</html>
