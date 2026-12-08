@@ -8,6 +8,9 @@ Periodo: Septiembre - Diciembre 2026
 
 ### Tabla de Practicas de la Materia
 Link de Diccionario de Datos y Modelo ER -> https://osmar-g.github.io/practicas_BND_240036/ 
+## 🌐 Línea de tiempo interactiva
+
+[Ver la línea de tiempo del Congreso NEXT 2026](https://osmar-g.github.io/practicas_BND_240036/CONGRESONEXT/linea-tiempo-congreso-next-2026.html)
 
 |No.| Nombre | Descripción | Potenciador | Estatus |
 |---|---|---|---|---|
