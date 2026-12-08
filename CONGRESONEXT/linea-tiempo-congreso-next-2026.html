@@ -107,6 +107,15 @@
     .stat strong{transition:transform .3s ease}.stat:hover strong{transform:scale(1.06)}
     @media (max-width:980px){.ref-grid{grid-template-columns:1fr}}
     @media (max-width:720px){.controls{gap:8px}.filter-btn{font-size:.78rem;padding:8px 12px}}
+
+    .card-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+    .insight{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 13px}
+    .insight-label{display:block;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+    .insight p{font-size:.79rem;line-height:1.55;color:#cdd9e9}
+    .insight.goal{background:rgba(224,90,71,.07);border-color:rgba(224,90,71,.28)}
+    .insight.goal .insight-label{color:var(--accent2)}
+    @media (max-width:1020px){.card-insights{grid-template-columns:1fr 1fr}.insight.goal{grid-column:1/-1}}
+    @media (max-width:720px){.card-insights{grid-template-columns:1fr}.insight.goal{grid-column:auto}}
   </style>
 </head>
 <body>
@@ -116,7 +125,7 @@
       <div>
         <p class="eyebrow">2.º Congreso Internacional NEXT · UTXJ 2026</p>
         <h1>Línea de tiempo de mi <span class="hl">experiencia</span></h1>
-        <p>Recorrido cronológico por las conferencias y talleres que formaron parte de mi participación en el congreso, del lunes 23 al viernes 27 de noviembre de 2026. Cada actividad incluye ponente, fotografía y evidencia.</p>
+        <p>Recorrido cronológico por las conferencias y talleres que formaron parte de mi participación en el congreso, del lunes 23 al viernes 27 de noviembre de 2026. Cada actividad incluye ponente, fotografía, evidencia, punto de interés, conclusión y meta personal.</p>
         <div class="hero-meta">
           <span class="meta-chip">📅 23–27 de noviembre de 2026</span>
           <span class="meta-chip">📍 Xicotepec de Juárez, Puebla</span>
@@ -211,6 +220,11 @@
                 <p class="speaker-name">Dr. Victor Giovanni Morales Trujillo</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Cómo el procesamiento de lenguaje natural adapta modelos y corpus al español y sus variantes regionales.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>El PLN en español requiere datasets y modelos propios; entender el contexto cultural mejora la calidad de las respuestas.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Documentar y probar un modelo de PLN en español aplicado a un chatbot o clasificador de texto.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1RqtHuNUv9dGX6V0BxcCYk2yZM3o6dve7&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1RqtHuNUv9dGX6V0BxcCYk2yZM3o6dve7&amp;sz=w1200" alt="Evidencia: De las Palabras a la Inteligencia Artificial: PLN en Español" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -232,6 +246,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">Dra. Yenny Villuendas-Rey</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Los sesgos algorítmicos, la transparencia y la representación equitativa en sistemas de inteligencia artificial.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La IA no es neutral: los datos con sesgos producen decisiones injustas, por lo que la ética debe integrarse desde el diseño.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Incluir revisiones de sesgo y documentación de decisiones en mis próximos proyectos de IA.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -255,6 +274,11 @@
                 <p class="speaker-name">Mtra. Erika Vilches González</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>El uso práctico de LLMs y agentes para automatizar tareas y mantenerse vigente en el ámbito tecnológico.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>No se trata de competir contra la IA, sino de aprender a usarla como copiloto para potenciar el propio trabajo.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Integrar un agente o LLM en una herramienta propia para automatizar tareas repetitivas.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1Aarin-NcLEw5sN8lK_yIYuDmzGHTR2vB&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1Aarin-NcLEw5sN8lK_yIYuDmzGHTR2vB&amp;sz=w1200" alt="Evidencia: No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -276,6 +300,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">MGTI Ricardo Luis Ignacio Sánchez</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Las técnicas de manipulación psicológica de la ingeniería social y su impacto real en México.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>El eslabón más débil de la seguridad es la persona; capacitar y verificar la información es clave para prevenir fraudes.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Aplicar buenas prácticas de seguridad y crear campañas de concientización en mi entorno.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -299,6 +328,11 @@
                 <p class="speaker-name">Dr. Héctor Manuel Pérez Urbina</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La experiencia real de un ex-Googler y emprendedor en IA responsable, contada a través de preguntas abiertas.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La curiosidad constante y el aprender haciendo son más valiosos que memorizar herramientas o tecnologías del momento.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Formular mis propias preguntas y buscar mentores y recursos para impulsar mi crecimiento profesional.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1briMCTOivxUuCEwrYYSSeA-72XNfhHeh&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1briMCTOivxUuCEwrYYSSeA-72XNfhHeh&amp;sz=w1200" alt="Evidencia: Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -320,6 +354,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">I.S.C Irving Jahir Ramírez Flores</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Las herramientas de IA aplicadas a las distintas etapas del ciclo de desarrollo de software.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La IA acelera el desarrollo, pero exige criterio para revisar, probar y comprender el código que genera.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Usar asistentes de IA en mis proyectos sin descuidar las pruebas ni las buenas prácticas.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -343,6 +382,11 @@
                 <p class="speaker-name">Mtro. Alexander Agudelo Cardenas</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La robótica móvil y la integración de comandos en lenguaje natural con el aprendizaje por demostración.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La multimodalidad permite que humanos y máquinas colaboren mediante instrucciones más naturales e intuitivas.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Explorar la integración de sensores e IA en un proyecto de automatización o robótica.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=141i1QBTCNIFFLBxq1iZdhcc_ESn7U6TX&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=141i1QBTCNIFFLBxq1iZdhcc_ESn7U6TX&amp;sz=w1200" alt="Evidencia: Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -364,6 +408,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">Dra. Lesly Katherin Herrera Riveros</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Cómo transformar los datos en información útil para la toma de decisiones estratégicas.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>El valor de los datos está en su interpretación y no solo en la recolección; analizar con contexto marca la diferencia.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Construir un tablero de datos que apoye decisiones reales en un proyecto académico.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -397,6 +446,11 @@
                 <p class="speaker-name">Francisco Xavier Callejas Ramírez</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>El bienestar emocional, la actitud positiva y la resiliencia como parte del desarrollo personal y profesional.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La felicidad y el cuidado de la salud mental son fundamentales para sostener el aprendizaje y el trabajo a largo plazo.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Mantener hábitos de bienestar y una actitud positiva durante mis estudios y mi vida profesional.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1AJm1hEanjb0cpu9mRNpMg1TyIf-itPp5&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1AJm1hEanjb0cpu9mRNpMg1TyIf-itPp5&amp;sz=w1200" alt="Evidencia: Qué nadie robe tu sonrisa" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -429,6 +483,11 @@
                 <p class="speaker-name">Dr. Juan Carlos González Islas</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>El uso de inteligencia artificial y ambientes virtuales para analizar la marcha humana con fines clínicos.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La IA puede apoyar diagnósticos y procesos de rehabilitación con datos de movimiento más precisos y objetivos.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Investigar aplicaciones de visión por computadora en salud para un proyecto futuro.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1XcoCrvnv58cPIjTzcAKXTbgEEjTZlGZr&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1XcoCrvnv58cPIjTzcAKXTbgEEjTZlGZr&amp;sz=w1200" alt="Evidencia: Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -450,6 +509,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">Dr. Felix Agustín Castro Espinoza</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>El panorama general, los avances y las tendencias actuales de la inteligencia artificial.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La IA avanza a gran velocidad; actualizarse de forma constante es indispensable para no quedar desfasado.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Mantener un plan de estudio continuo sobre IA y nuevas herramientas tecnológicas.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -473,6 +537,11 @@
                 <p class="speaker-name">Ing. Sergio Cruz Molina</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La protección de sistemas y datos en la era de la inteligencia artificial.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La seguridad debe formar parte del diseño desde el inicio y no ser un añadido posterior.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Implementar autenticación y buenas prácticas de seguridad en todos mis desarrollos.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1rEfXaE_Pqk6wBQ_kP0m4GNs0pqaFdvzR&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1rEfXaE_Pqk6wBQ_kP0m4GNs0pqaFdvzR&amp;sz=w1200" alt="Evidencia: Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -494,6 +563,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">Dra. Abril Valeria Uriarte Arcia</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Los modelos de machine learning aplicados al diagnóstico, la prevención y el tratamiento en el sector salud.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>El ML en salud exige datos confiables y validación rigurosa debido a su impacto directo en las personas.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Practicar con datasets abiertos de salud para comprender su procesamiento y evaluación.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -517,6 +591,11 @@
                 <p class="speaker-name">Dr. Antonio Alarcón Paredes</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Cómo la IA complementa el trabajo del médico y mejora la precisión del diagnóstico.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La IA aumenta la capacidad del especialista, pero la decisión final y la responsabilidad siguen siendo humanas.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Documentar casos de uso de IA en salud y analizar sus límites éticos.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1w7kcqVWBb7WWgYkA-u0Zd9cmcj4fRSVe&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1w7kcqVWBb7WWgYkA-u0Zd9cmcj4fRSVe&amp;sz=w1200" alt="Evidencia: La transición hacia el diagnóstico Médico Aumentado por IA" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -538,6 +617,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">Dr. Elías Jesús Ventura Molina</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La aplicación de la IA al análisis del sueño y a la detección de la apnea obstructiva.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>Aunque la conferencia no se realizó, el tema evidencia el potencial de la IA en el diagnóstico de trastornos del sueño.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Investigar por mi cuenta el tema y retomarlo cuando se presente una nueva oportunidad.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -571,6 +655,11 @@
                 <p class="speaker-name">Ing. Angel Ivan Perez Morales</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La ejecución de consultas y el análisis de grandes volúmenes de datos en la nube mediante BigQuery y SQL.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>BigQuery permite procesar datos a gran escala con SQL, combinando analítica y servicios en la nube.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Practicar consultas SQL y montar un dataset en BigQuery para analizar datos reales.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=18TAwEYARHTb7vk0ztvu1ObZuWK7bsdv2&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=18TAwEYARHTb7vk0ztvu1ObZuWK7bsdv2&amp;sz=w1200" alt="Evidencia: Conociendo BigQuery y SQL en la nube" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -603,6 +692,11 @@
                 <p class="speaker-name">Duilio Jared Carrillo González</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>El desarrollo de proyectos tecnológicos con impacto, actitud emprendedora y empuje propio.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La constancia y la iniciativa personal marcan la diferencia al emprender y sostener un proyecto en el tiempo.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Terminar y presentar un proyecto personal con enfoque en un impacto real.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1bMadbYPsMXbXwTT-fF-J4gWNwg6pBOS-&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1bMadbYPsMXbXwTT-fF-J4gWNwg6pBOS-&amp;sz=w1200" alt="Evidencia: EL FRENÓN" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -624,6 +718,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">L.S.C.A. Raúl Eduardo Gonzalez Argote</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>Los conceptos básicos de inteligencia artificial explicados de forma accesible y cercana.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>Entender los fundamentos permite usar la IA con criterio y sin dejarse llevar por mitos o exageraciones.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Reforzar mis bases teóricas de IA para aplicarlas con mayor seguridad.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -647,6 +746,11 @@
                 <p class="speaker-name">Ing. Fernando Alberto Aguilar Cano</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La inteligencia artificial como apoyo en la educación, la programación y el aprendizaje de algoritmos.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>Los copilotos potencian el aprendizaje cuando se usan con pensamiento crítico y no como sustituto del razonamiento.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Incorporar copilotos de código en mis prácticas cuidando comprender siempre lo que generan.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1EoJmJ1xFPzdrxowf49AepGz2GCdWaB0c&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1EoJmJ1xFPzdrxowf49AepGz2GCdWaB0c&amp;sz=w1200" alt="Evidencia: Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -668,6 +772,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">I.T.I.C  Rodolfo J. Cuevas Cabrera</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La trayectoria, la formación y las oportunidades profesionales que abre el sector tecnológico.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>La escuela es el punto de partida; la curiosidad, la práctica y el portafolio definen el camino profesional.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Definir mi perfil profesional y fortalecer mi portafolio con proyectos concretos.</p></div>
             </div>
           </div>
           <div class="card-evidence">
@@ -691,6 +800,11 @@
                 <p class="speaker-name">Ing. Uriel Arturo Leal Romero</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La transición del desarrollo de software hacia el análisis y aprovechamiento de los datos.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>El código y los datos se complementan para construir tecnología con valor y soluciones completas.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Integrar bases de datos y analítica dentro de mi proyecto de API híbrida.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1GaDF8Q03kEBqn3nigLc86wCkF62oXpyg&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1GaDF8Q03kEBqn3nigLc86wCkF62oXpyg&amp;sz=w1200" alt="Evidencia: Del Código al Dato: Construyendo la Tecnología del Futuro" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -713,6 +827,11 @@
                 <p class="speaker-name">I.T.I.C. Edith Calva Pacheco</p>
               </div>
             </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La importancia de las personas, los procesos y la innovación más allá del producto final.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>Un producto exitoso pone a las personas y los procesos antes que la tecnología misma.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Diseñar soluciones centradas en el usuario en mis futuros proyectos.</p></div>
+            </div>
           </div>
           <div class="card-evidence">
             <a class="evidence" href="https://drive.google.com/thumbnail?id=1BIlaTH5TEsVf4-wLu3N2-jGe5UyYEKsj&amp;sz=w1200" target="_blank" rel="noopener noreferrer"><img src="https://drive.google.com/thumbnail?id=1BIlaTH5TEsVf4-wLu3N2-jGe5UyYEKsj&amp;sz=w1200" alt="Evidencia: Más Allá del Producto: Personas, Procesos e Innovación" loading="lazy" referrerpolicy="no-referrer"><span class="ev-tag">Evidencia</span></a>
@@ -734,6 +853,11 @@
                 <p class="speaker-role">Ponente</p>
                 <p class="speaker-name">M.B.A. Perla Salcedo Sánchez</p>
               </div>
+            </div>
+            <div class="card-insights">
+              <div class="insight"><span class="insight-label">Punto de interés</span><p>La integración de plataformas, servicios y comunidad dentro de los ecosistemas digitales.</p></div>
+              <div class="insight"><span class="insight-label">Conclusión</span><p>Los ecosistemas digitales crean valor cuando conectan actores y servicios de forma coherente.</p></div>
+              <div class="insight goal"><span class="insight-label">Meta personal</span><p>Conectar mis desarrollos con servicios en la nube para construir soluciones integrales.</p></div>
             </div>
           </div>
           <div class="card-evidence">
