@@ -8,7 +8,9 @@ Resumen completo del itinerario programado y registro de asistencia del **2° Co
 - **Titular:** Osmar Gael Ortega Lucas
 - **Matrícula:** 240036
 - **Carrera / Área:** Ingeniería en Tecnologías de la Información e Innovación Digital (División de Carrera Área Tecnologías de la Información)
-- **Linea Del Tiempo:** https://osmar-g.github.io/practicas_BND_240036/CongresoNEXT26/
+## 🌐 Línea de tiempo interactiva
+
+[Ver la línea de tiempo del Congreso NEXT 2026](https://osmar-g.github.io/practicas_BND_240036/CONGRESONEXT/linea-tiempo-congreso-next-2026.html)
 ---
 
 ## Resumen General de la Semana
