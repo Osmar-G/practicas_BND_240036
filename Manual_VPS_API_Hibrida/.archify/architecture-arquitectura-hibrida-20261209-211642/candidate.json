@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "API REST híbrida E-Commerce en el VPS",
+    "subtitle": "PostgreSQL + MongoDB conservados · API Node.js en el puerto 40462",
+    "locale": "es",
+    "output": "docs/archify/arquitectura-hibrida.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "publico",
+        "label": "Acceso público",
+        "focus": ["users", "proxy", "api"],
+        "note": "El usuario llega por HTTPS al proxy y este reenvía a la API."
+      },
+      {
+        "id": "datos",
+        "label": "Motores de datos",
+        "focus": ["api", "postgres", "mongo", "graphql"],
+        "note": "La API es el único punto que escribe en ambos motores; GraphQL valida en SQL y escribe reseñas en Mongo."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Usuario / Swagger",
+      "sublabel": "navegador externo",
+      "pos": [30, 320],
+      "size": [140, 60]
+    },
+    {
+      "id": "proxy",
+      "type": "cloud",
+      "label": "Proxy inverso",
+      "sublabel": "Caddy o Nginx",
+      "tag": "HTTPS :443",
+      "pos": [220, 320],
+      "size": [150, 64]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API REST",
+      "sublabel": "Node.js 20 + Express",
+      "tag": "API_HOST_PORT :40462",
+      "pos": [430, 236],
+      "size": [190, 68]
+    },
+    {
+      "id": "graphql",
+      "type": "backend",
+      "label": "GraphQL",
+      "sublabel": "Apollo Server 4",
+      "tag": "getReviewsByProduct · addReview",
+      "pos": [430, 420],
+      "size": [190, 68]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "ecommerce_sql",
+      "tag": "26 tablas · :40456",
+      "pos": [720, 176],
+      "size": [180, 76]
+    },
+    {
+      "id": "mongo",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "ecommerce_nosql",
+      "tag": "4 colecciones · :40459",
+      "pos": [720, 380],
+      "size": [180, 76]
+    },
+    {
+      "id": "pgadmin",
+      "type": "cloud",
+      "label": "pgAdmin",
+      "sublabel": "administración SQL",
+      "tag": ":40458",
+      "pos": [980, 116],
+      "size": [150, 60]
+    },
+    {
+      "id": "mongoexpress",
+      "type": "cloud",
+      "label": "Mongo Express",
+      "sublabel": "administración NoSQL",
+      "tag": ":40460",
+      "pos": [980, 356],
+      "size": [160, 60]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "VPS · proyectos-integradores-7b-itiid.tech",
+      "wraps": ["proxy", "api", "graphql", "postgres", "mongo", "pgadmin", "mongoexpress"],
+      "pad": 26
+    },
+    {
+      "kind": "security-group",
+      "label": "Red interna: servicios de datos",
+      "wraps": ["postgres", "mongo", "pgadmin", "mongoexpress"],
+      "pad": 18
+    }
+  ],
+  "connections": [
+    { "id": "users-proxy", "from": "users", "to": "proxy", "label": "HTTPS", "variant": "emphasis", "fromSide": "right", "toSide": "left" },
+    { "id": "proxy-api", "from": "proxy", "to": "api", "label": "reenvía", "fromSide": "right", "toSide": "left" },
+    { "id": "api-postgres", "from": "api", "to": "postgres", "label": "SQL parametrizado", "fromSide": "right", "toSide": "left" },
+    { "id": "api-mongo", "from": "api", "to": "mongo", "label": "driver mongodb", "fromSide": "right", "toSide": "left" },
+    { "id": "graphql-postgres", "from": "graphql", "to": "postgres", "label": "valida referencias", "fromSide": "left", "toSide": "top", "via": [[15, 454], [15, 100], [810, 100]] },
+    { "id": "graphql-mongo", "from": "graphql", "to": "mongo", "label": "reseñas + logs", "fromSide": "right", "toSide": "left" },
+    { "id": "pgadmin-postgres", "from": "pgadmin", "to": "postgres", "label": "admin", "fromSide": "left", "toSide": "right" },
+    { "id": "mongoexpress-mongo", "from": "mongoexpress", "to": "mongo", "label": "admin", "fromSide": "left", "toSide": "right" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Stack conservado",
+      "items": [
+        "PostgreSQL, pgAdmin, MongoDB, Mongo Express y GraphQL siguen en el VPS.",
+        "La API solo agrega un contenedor y publica el puerto 40462.",
+        "Las bases, redes y volúmenes existentes no se recrean."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Doble escritura controlada",
+      "items": [
+        "Los pedidos se confirman en PostgreSQL y el seguimiento se escribe en MongoDB.",
+        "Si Mongo falla, la API responde tracking_pending: true.",
+        "La auditoría usa request_id en tb_logs y col_logs."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Seguridad",
+      "items": [
+        "Swagger y la API se publican por HTTPS mediante el proxy inverso.",
+        "JWT propio con siete roles; el visitante not_registered no se persiste.",
+        "Sin secretos, hashes, JWT ni stack traces en las respuestas."
+      ]
+    }
+  ]
+}

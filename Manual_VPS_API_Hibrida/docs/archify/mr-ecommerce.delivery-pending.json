@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "28a214a7-c0e3-480d-9270-d571f1a61d1e",
+  "input": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\.archify\\erd-mr-ecommerce-20261209-211642\\candidate.json",
+  "output": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\mr-ecommerce.html"
+}

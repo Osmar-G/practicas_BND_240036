@@ -1,0 +1,32 @@
+# ============================================================================
+# Override OPCIONAL: une la API a la red interna del stack existente.
+#
+# El manual pide conectar a la red interna mediante nombres de servicio. El
+# compose base usa `host.docker.internal` + puertos publicados para no asumir
+# el nombre de la red. Si el equipo prefiere la red interna:
+#
+#   1. Identifica la red real del stack:
+#        docker network ls
+#   2. Exporta su nombre (o edita .env):
+#        EXISTING_NETWORK=ecommerce_network
+#   3. En .env usa los nombres de servicio reales:
+#        POSTGRES_HOST=postgres_db
+#        MONGO_URI=mongodb://usuario:clave@mongodb:27017/ecommerce_nosql?authSource=admin
+#   4. Levanta con ambos archivos:
+#        docker compose -f docker-compose.yml -f docker-compose.internal.yml up -d --build
+#
+# TODO(VPS): confirma los nombres reales de contenedores/red con `docker ps`
+# y `docker network ls`; este override no crea la red, debe existir.
+# ============================================================================
+name: ecommerce-hybrid-api-vps
+
+services:
+  api:
+    networks:
+      - default
+      - ecommerce_existing
+
+networks:
+  ecommerce_existing:
+    external: true
+    name: ${EXISTING_NETWORK:-ecommerce_network}

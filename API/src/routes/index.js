@@ -16,6 +16,7 @@ const wishlist = require('./wishlist');
 const paymentMethods = require('./paymentMethods');
 const catalogs = require('./catalogs');
 const logs = require('./logs');
+const simulation = require('./simulation');
 
 const router = express.Router();
 
@@ -41,7 +42,8 @@ router.get('/', (req, res) => {
         'wishlist',
         'payment-methods',
         'catalogs',
-        'logs'
+        'logs',
+        'simulation'
       ]
     }
   });
@@ -62,5 +64,6 @@ router.use('/wishlist', wishlist);
 router.use('/payment-methods', paymentMethods);
 router.use('/catalogs', catalogs);
 router.use('/logs', logs);
+router.use('/simulation', simulation);
 
 module.exports = router;

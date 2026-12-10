@@ -1,0 +1,55 @@
+# ============================================================================
+# Despliegue de la API REST hibrida en el VPS existente.
+#
+# Este compose NO crea PostgreSQL ni MongoDB: se conecta a los servicios que
+# ya estan levantados en el VPS (Unidades 1 y 2).
+#
+#   1. Copia .env.vps.example como .env.vps y completa credenciales.
+#   2. docker compose -f docker-compose.vps.yml config --quiet
+#   3. docker compose -f docker-compose.vps.yml up -d --build
+#   4. docker compose -f docker-compose.vps.yml ps
+#
+# El valor por defecto de POSTGRES_HOST/MONGO_URI en .env.vps.example usa
+# host.docker.internal, que apunta al host del VPS. Si la API se une a la red
+# de los contenedores existentes, cambia el host por el nombre del contenedor.
+# ============================================================================
+name: ecommerce-hybrid-api-vps
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${API_IMAGE:-ecommerce-hybrid-api:1.0.0}
+    container_name: ${API_CONTAINER_NAME:-ecommerce_api_vps}
+    restart: unless-stopped
+    env_file:
+      - .env.vps
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+    ports:
+      # Puerto publico de la API. El proxy inverso (Caddy/Nginx) apunta aqui.
+      - "${API_HOST_PORT:-40462}:4000"
+    extra_hosts:
+      # Permite llegar a los puertos publicados por los otros contenedores.
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then((r) => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

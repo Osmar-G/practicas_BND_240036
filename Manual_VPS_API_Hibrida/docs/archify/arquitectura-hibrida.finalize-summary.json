@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\.archify\\architecture-arquitectura-hibrida-20261209-211642\\candidate.json",
+    "sha256": "78d0fbbea216c28d88c01ce5365fb198b4fec030b3b3df53e1028ff5079f82fb",
+    "bytes": 4974
+  },
+  "artifact": {
+    "path": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\arquitectura-hibrida.html",
+    "sha256": "12884e6fdd329238bdbeea36f8fe0239b9c5f737e75640d6bbb0c781fa27e884",
+    "bytes": 828751
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\arquitectura-hibrida.finalize.json",
+    "summaryReceipt": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\arquitectura-hibrida.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\arquitectura-hibrida.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-10T03:18:15.105Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-10T03:18:15.105Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2922,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 1,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "graphql-postgres",
+            "from": "graphql",
+            "to": "postgres",
+            "label": "valida referencias",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 3,
+          "stretch": 2.492
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "graphql → postgres needs 3 bends: move node graphql or postgres so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

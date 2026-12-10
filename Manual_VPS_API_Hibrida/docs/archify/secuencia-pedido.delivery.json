@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e3e1c161-8cc4-4b87-8c3c-5d90acd64a09",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\.archify\\sequence-pedido-hibrido-20261209-211642\\candidate.json",
+  "output": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\secuencia-pedido.html",
+  "specification": {
+    "sha256": "c4c687e20f24afef18c65c5b6cd75f38e393f6553ff07bc62a62f8a6d9ea09da",
+    "bytes": 4312
+  },
+  "artifact": {
+    "sha256": "b8983a704dea062564627dc8284a067b20d045ec693e843f3e28bef078934670",
+    "bytes": 824577
+  }
+}

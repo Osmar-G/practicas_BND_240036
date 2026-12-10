@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Alta de pedido híbrida y fallo parcial",
+    "subtitle": "POST /api/v1/orders con Idempotency-Key",
+    "locale": "es",
+    "output": "docs/archify/secuencia-pedido.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "buyer", "type": "external", "label": "Comprador", "sublabel": "rol buyer" },
+    { "id": "proxy", "type": "cloud", "label": "Proxy HTTPS", "sublabel": "Caddy / Nginx" },
+    { "id": "api", "type": "backend", "label": "API REST", "sublabel": "Express /api/v1" },
+    { "id": "sql", "type": "database", "label": "PostgreSQL", "sublabel": "pedido + stock" },
+    { "id": "mongo", "type": "database", "label": "MongoDB", "sublabel": "seguimiento" },
+    { "id": "audit", "type": "messagebus", "label": "Auditoría", "sublabel": "tb_logs + col_logs" }
+  ],
+  "segments": [
+    { "from": 150, "to": 255, "label": "Solicitud y autorización" },
+    { "from": 265, "to": 480, "label": "Transacción SQL" },
+    { "from": 490, "to": 600, "label": "Seguimiento NoSQL" },
+    { "from": 610, "to": 730, "label": "Auditoría y respuesta" }
+  ],
+  "messages": [
+    { "id": "post-order", "from": "buyer", "to": "proxy", "y": 170, "label": "POST /orders + Idempotency-Key", "variant": "emphasis" },
+    { "id": "forward", "from": "proxy", "to": "api", "y": 205, "label": "reenvía HTTPS", "variant": "default", "note": "La API valida JWT, rol buyer, Zod e idempotencia" },
+    { "id": "begin", "from": "api", "to": "sql", "y": 290, "label": "BEGIN", "variant": "default" },
+    { "id": "check", "from": "api", "to": "sql", "y": 325, "label": "valida vendedor, producto, stock y dirección", "variant": "emphasis" },
+    { "id": "insert-order", "from": "api", "to": "sql", "y": 360, "label": "INSERT pedido + detalle", "variant": "emphasis" },
+    { "id": "stock", "from": "api", "to": "sql", "y": 395, "label": "UPDATE stock", "variant": "default" },
+    { "id": "commit", "from": "api", "to": "sql", "y": 430, "label": "COMMIT", "variant": "default" },
+    { "id": "sql-ok", "from": "sql", "to": "api", "y": 465, "label": "pedido confirmado", "variant": "return" },
+    { "id": "insert-tracking", "from": "api", "to": "mongo", "y": 505, "label": "INSERT col_shipment_tracking", "variant": "emphasis" },
+    { "id": "mongo-ok", "from": "mongo", "to": "api", "y": 540, "label": "documento creado", "variant": "return" },
+    { "id": "mongo-fail", "from": "mongo", "to": "api", "y": 575, "label": "timeout / unavailable", "variant": "dashed", "note": "La API marca tracking_pending = true" },
+    { "id": "audit", "from": "api", "to": "audit", "y": 635, "label": "auditoría tb_logs y col_logs con request_id", "variant": "default" },
+    { "id": "response-ok", "from": "api", "to": "proxy", "y": 670, "label": "201 Created", "variant": "return" },
+    { "id": "response-pending", "from": "api", "to": "proxy", "y": 705, "label": "200 · tracking_pending: true", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "proxy", "from": 165, "to": 710, "type": "cloud" },
+    { "participant": "api", "from": 200, "to": 710, "type": "backend" },
+    { "participant": "sql", "from": 285, "to": 470, "type": "database" },
+    { "participant": "mongo", "from": 500, "to": 585, "type": "database" },
+    { "participant": "audit", "from": 625, "to": 645, "type": "messagebus" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Camino feliz",
+      "items": [
+        "La transacción SQL confirma pedido, detalle y descuento de stock.",
+        "Después se crea el documento de seguimiento en MongoDB.",
+        "La respuesta es 201 y el request_id permite reconstruir la operación."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Fallo parcial",
+      "items": [
+        "Si MongoDB no responde, el pedido SQL ya confirmado no se pierde.",
+        "La API responde 200 con tracking_pending: true.",
+        "El evento queda auditado para reintentar el seguimiento."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Idempotencia",
+      "items": [
+        "El header Idempotency-Key se guarda en tb_buyer_orders.",
+        "Un reintento devuelve el mismo pedido con idempotent: true.",
+        "Un índice único parcial impide duplicados."
+      ]
+    }
+  ]
+}

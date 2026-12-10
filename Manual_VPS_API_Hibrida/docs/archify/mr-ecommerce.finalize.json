@@ -1,0 +1,1200 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-12-10T03:22:44.517Z",
+  "specification": {
+    "path": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\.archify\\erd-mr-ecommerce-20261209-211642\\candidate.json",
+    "sha256": "66efec4a461a73ff314d385f22220fe096569265f3add8088f294b0918fc9fd8",
+    "bytes": 37380
+  },
+  "artifact": {
+    "path": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\mr-ecommerce.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\osmar\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\.archify\\erd-mr-ecommerce-20261209-211642\\candidate.json",
+        "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\mr-ecommerce.html",
+        "--quality",
+        "standard",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "28a214a7-c0e3-480d-9270-d571f1a61d1e",
+        "stage": "render",
+        "type": "erd",
+        "input": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\.archify\\erd-mr-ecommerce-20261209-211642\\candidate.json",
+        "output": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\mr-ecommerce.html",
+        "error": "Entity-relationship layout validation failed:\n- Entity \"tb_user_addresses\" attribute 5 \"delivery_instructions\" needs 223px of text but only 192px is available — For this attribute row's text capacity, set entities[2].width to at least 277px, preserving the attribute name, type and key roles.\n- Entity \"tb_buyer_orders\" attribute 5 \"fulfillment_status\" needs 197px of text but only 192px is available — For this attribute row's text capacity, set entities[10].width to at least 251px, preserving the attribute name, type and key roles.\n- Entity \"tb_shipments\" attribute 8 \"estimated_delivery_date\" needs 217px of text but only 192px is available — For this attribute row's text capacity, set entities[14].width to at least 271px, preserving the attribute name, type and key roles.\n- Entity \"tb_payments\" attribute 6 \"provider_reference\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[15].width to at least 257px, preserving the attribute name, type and key roles.\n- Entity \"tbd_user_payment_methods\" attribute 2 \"payment_method_type_ID\" needs 198px of text but only 192px is available — For this attribute row's text capacity, set entities[18].width to at least 252px, preserving the attribute name, type and key roles.\n- Entity \"tbd_user_payment_methods\" attribute 4 \"provider_method_ref\" needs 209px of text but only 192px is available — For this attribute row's text capacity, set entities[18].width to at least 263px, preserving the attribute name, type and key roles.\n- Entity \"tb_payment_methods\" attribute 3 \"payment_method_type_ID\" needs 198px of text but only 192px is available — For this attribute row's text capacity, set entities[19].width to at least 252px, preserving the attribute name, type and key roles.\n- Entity \"tb_payment_methods\" attribute 4 \"payment_reference\" needs 196px of text but only 192px is available — For this attribute row's text capacity, set entities[19].width to at least 250px, preserving the attribute name, type and key roles.\n- Entity \"tb_refunds\" attribute 8 \"provider_reference\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[20].width to at least 257px, preserving the attribute name, type and key roles.\n- Entity \"tb_cancellations\" attribute 3 \"cancellation_reason\" needs 209px of text but only 192px is available — For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.\n- Entity \"tb_cancellations\" attribute 4 \"cancellation_status\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[23].width to at least 257px, preserving the attribute name, type and key roles.\n- Relationship 13 id \"rel_14\" connects entity \"tbc_categories\" to itself — draw it between two entities or describe the self-reference in a card.\n- Relationship 39 id \"rel_40\" connects entity \"tbd_address_components\" to itself — draw it between two entities or describe the self-reference in a card.\n- [clean-flow/edge-through-node] erd relationships[17] id \"rel_18\" \"tb_payment_methods\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [584, 252] -> [278, 252] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[17] id \"rel_18\" \"tb_payment_methods\" -> \"db_users\" crosses entity \"tb_shipments\" (unrelated to this relationship) on segment 0 [890, 1804] -> [584, 1804] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[24] id \"rel_25\" \"tbd_user_payment_methods\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [584, 204] -> [278, 204] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[24] id \"rel_25\" \"tbd_user_payment_methods\" -> \"db_users\" crosses entity \"tbd_carts_items\" (unrelated to this relationship) on segment 0 [890, 1458] -> [584, 1458] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [727, 156] -> [278, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_buyer_orders\" (unrelated to this relationship) on segment 1 [727, 1076] -> [727, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tbd_order_items\" (unrelated to this relationship) on segment 1 [727, 1076] -> [727, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_carts\" (unrelated to this relationship) on segment 0 [1176, 1076] -> [727, 1076] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tbc_payment_methods_types\" (unrelated to this relationship) on segment 0 [1176, 1076] -> [727, 1076] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+        "diagnostics": [
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[17] id \"rel_18\" \"tb_payment_methods\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [584, 252] -> [278, 252] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 17,
+              "id": "rel_18",
+              "from": "tb_payment_methods",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_products",
+              "segmentIndex": 2,
+              "from": [
+                584,
+                252
+              ],
+              "to": [
+                278,
+                252
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[17] id \"rel_18\" \"tb_payment_methods\" -> \"db_users\" crosses entity \"tb_shipments\" (unrelated to this relationship) on segment 0 [890, 1804] -> [584, 1804] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 17,
+              "id": "rel_18",
+              "from": "tb_payment_methods",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_shipments",
+              "segmentIndex": 0,
+              "from": [
+                890,
+                1804
+              ],
+              "to": [
+                584,
+                1804
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[24] id \"rel_25\" \"tbd_user_payment_methods\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [584, 204] -> [278, 204] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 24,
+              "id": "rel_25",
+              "from": "tbd_user_payment_methods",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_products",
+              "segmentIndex": 2,
+              "from": [
+                584,
+                204
+              ],
+              "to": [
+                278,
+                204
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[24] id \"rel_25\" \"tbd_user_payment_methods\" -> \"db_users\" crosses entity \"tbd_carts_items\" (unrelated to this relationship) on segment 0 [890, 1458] -> [584, 1458] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 24,
+              "id": "rel_25",
+              "from": "tbd_user_payment_methods",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_carts_items",
+              "segmentIndex": 0,
+              "from": [
+                890,
+                1458
+              ],
+              "to": [
+                584,
+                1458
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [727, 156] -> [278, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 34,
+              "id": "rel_35",
+              "from": "tb_cancellations",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_products",
+              "segmentIndex": 2,
+              "from": [
+                727,
+                156
+              ],
+              "to": [
+                278,
+                156
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_buyer_orders\" (unrelated to this relationship) on segment 1 [727, 1076] -> [727, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 34,
+              "id": "rel_35",
+              "from": "tb_cancellations",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_buyer_orders",
+              "segmentIndex": 1,
+              "from": [
+                727,
+                1076
+              ],
+              "to": [
+                727,
+                156
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tbd_order_items\" (unrelated to this relationship) on segment 1 [727, 1076] -> [727, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 34,
+              "id": "rel_35",
+              "from": "tb_cancellations",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_order_items",
+              "segmentIndex": 1,
+              "from": [
+                727,
+                1076
+              ],
+              "to": [
+                727,
+                156
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_carts\" (unrelated to this relationship) on segment 0 [1176, 1076] -> [727, 1076] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 34,
+              "id": "rel_35",
+              "from": "tb_cancellations",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_carts",
+              "segmentIndex": 0,
+              "from": [
+                1176,
+                1076
+              ],
+              "to": [
+                727,
+                1076
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tbc_payment_methods_types\" (unrelated to this relationship) on segment 0 [1176, 1076] -> [727, 1076] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 34,
+              "id": "rel_35",
+              "from": "tb_cancellations",
+              "to": "db_users"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbc_payment_methods_types",
+              "segmentIndex": 0,
+              "from": [
+                1176,
+                1076
+              ],
+              "to": [
+                727,
+                1076
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_user_addresses\" attribute 5 \"delivery_instructions\" needs 223px of text but only 192px is available — For this attribute row's text capacity, set entities[2].width to at least 277px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_user_addresses",
+              "attributeIndex": 5,
+              "attributeName": "delivery_instructions"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 277,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 222.2,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[2].width to at least 277px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_buyer_orders\" attribute 5 \"fulfillment_status\" needs 197px of text but only 192px is available — For this attribute row's text capacity, set entities[10].width to at least 251px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_buyer_orders",
+              "attributeIndex": 5,
+              "attributeName": "fulfillment_status"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 251,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 196.09999999999997,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[10].width to at least 251px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_shipments\" attribute 8 \"estimated_delivery_date\" needs 217px of text but only 192px is available — For this attribute row's text capacity, set entities[14].width to at least 271px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_shipments",
+              "attributeIndex": 8,
+              "attributeName": "estimated_delivery_date"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 271,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 216.49999999999997,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[14].width to at least 271px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_payments\" attribute 6 \"provider_reference\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[15].width to at least 257px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_payments",
+              "attributeIndex": 6,
+              "attributeName": "provider_reference"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 257,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 202.39999999999998,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[15].width to at least 257px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tbd_user_payment_methods\" attribute 2 \"payment_method_type_ID\" needs 198px of text but only 192px is available — For this attribute row's text capacity, set entities[18].width to at least 252px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tbd_user_payment_methods",
+              "attributeIndex": 2,
+              "attributeName": "payment_method_type_ID"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 252,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 197.29999999999998,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[18].width to at least 252px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tbd_user_payment_methods\" attribute 4 \"provider_method_ref\" needs 209px of text but only 192px is available — For this attribute row's text capacity, set entities[18].width to at least 263px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tbd_user_payment_methods",
+              "attributeIndex": 4,
+              "attributeName": "provider_method_ref"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 263,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 209,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[18].width to at least 263px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_payment_methods\" attribute 3 \"payment_method_type_ID\" needs 198px of text but only 192px is available — For this attribute row's text capacity, set entities[19].width to at least 252px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_payment_methods",
+              "attributeIndex": 3,
+              "attributeName": "payment_method_type_ID"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 252,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 197.29999999999998,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[19].width to at least 252px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_payment_methods\" attribute 4 \"payment_reference\" needs 196px of text but only 192px is available — For this attribute row's text capacity, set entities[19].width to at least 250px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_payment_methods",
+              "attributeIndex": 4,
+              "attributeName": "payment_reference"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 250,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 195.79999999999998,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[19].width to at least 250px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_refunds\" attribute 8 \"provider_reference\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[20].width to at least 257px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_refunds",
+              "attributeIndex": 8,
+              "attributeName": "provider_reference"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 257,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 202.39999999999998,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[20].width to at least 257px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_cancellations\" attribute 3 \"cancellation_reason\" needs 209px of text but only 192px is available — For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_cancellations",
+              "attributeIndex": 3,
+              "attributeName": "cancellation_reason"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 263,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 209,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_cancellations\" attribute 4 \"cancellation_status\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[23].width to at least 257px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_cancellations",
+              "attributeIndex": 4,
+              "attributeName": "cancellation_status"
+            },
+            "evidence": {
+              "entityWidth": 246,
+              "requiredEntityWidth": 257,
+              "availableTextWidth": 192,
+              "requiredTextWidth": 202.7,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[23].width to at least 257px, preserving the attribute name, type and key roles."
+            ]
+          },
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "Relationship 13 id \"rel_14\" connects entity \"tbc_categories\" to itself — draw it between two entities or describe the self-reference in a card.",
+            "subject": {
+              "diagramType": "erd"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          },
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "Relationship 39 id \"rel_40\" connects entity \"tbd_address_components\" to itself — draw it between two entities or describe the self-reference in a card.",
+            "subject": {
+              "diagramType": "erd"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          }
+        ],
+        "provenance": "absent",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[17] id \"rel_18\" \"tb_payment_methods\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [584, 252] -> [278, 252] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 17,
+        "id": "rel_18",
+        "from": "tb_payment_methods",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_products",
+        "segmentIndex": 2,
+        "from": [
+          584,
+          252
+        ],
+        "to": [
+          278,
+          252
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[17] id \"rel_18\" \"tb_payment_methods\" -> \"db_users\" crosses entity \"tb_shipments\" (unrelated to this relationship) on segment 0 [890, 1804] -> [584, 1804] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 17,
+        "id": "rel_18",
+        "from": "tb_payment_methods",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_shipments",
+        "segmentIndex": 0,
+        "from": [
+          890,
+          1804
+        ],
+        "to": [
+          584,
+          1804
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[24] id \"rel_25\" \"tbd_user_payment_methods\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [584, 204] -> [278, 204] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 24,
+        "id": "rel_25",
+        "from": "tbd_user_payment_methods",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_products",
+        "segmentIndex": 2,
+        "from": [
+          584,
+          204
+        ],
+        "to": [
+          278,
+          204
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[24] id \"rel_25\" \"tbd_user_payment_methods\" -> \"db_users\" crosses entity \"tbd_carts_items\" (unrelated to this relationship) on segment 0 [890, 1458] -> [584, 1458] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 24,
+        "id": "rel_25",
+        "from": "tbd_user_payment_methods",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_carts_items",
+        "segmentIndex": 0,
+        "from": [
+          890,
+          1458
+        ],
+        "to": [
+          584,
+          1458
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_products\" (unrelated to this relationship) on segment 2 [727, 156] -> [278, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 34,
+        "id": "rel_35",
+        "from": "tb_cancellations",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_products",
+        "segmentIndex": 2,
+        "from": [
+          727,
+          156
+        ],
+        "to": [
+          278,
+          156
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_buyer_orders\" (unrelated to this relationship) on segment 1 [727, 1076] -> [727, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 34,
+        "id": "rel_35",
+        "from": "tb_cancellations",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_buyer_orders",
+        "segmentIndex": 1,
+        "from": [
+          727,
+          1076
+        ],
+        "to": [
+          727,
+          156
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tbd_order_items\" (unrelated to this relationship) on segment 1 [727, 1076] -> [727, 156] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 34,
+        "id": "rel_35",
+        "from": "tb_cancellations",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_order_items",
+        "segmentIndex": 1,
+        "from": [
+          727,
+          1076
+        ],
+        "to": [
+          727,
+          156
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tb_carts\" (unrelated to this relationship) on segment 0 [1176, 1076] -> [727, 1076] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 34,
+        "id": "rel_35",
+        "from": "tb_cancellations",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_carts",
+        "segmentIndex": 0,
+        "from": [
+          1176,
+          1076
+        ],
+        "to": [
+          727,
+          1076
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[34] id \"rel_35\" \"tb_cancellations\" -> \"db_users\" crosses entity \"tbc_payment_methods_types\" (unrelated to this relationship) on segment 0 [1176, 1076] -> [727, 1076] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 34,
+        "id": "rel_35",
+        "from": "tb_cancellations",
+        "to": "db_users"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbc_payment_methods_types",
+        "segmentIndex": 0,
+        "from": [
+          1176,
+          1076
+        ],
+        "to": [
+          727,
+          1076
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_user_addresses\" attribute 5 \"delivery_instructions\" needs 223px of text but only 192px is available — For this attribute row's text capacity, set entities[2].width to at least 277px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_user_addresses",
+        "attributeIndex": 5,
+        "attributeName": "delivery_instructions"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 277,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 222.2,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[2].width to at least 277px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_buyer_orders\" attribute 5 \"fulfillment_status\" needs 197px of text but only 192px is available — For this attribute row's text capacity, set entities[10].width to at least 251px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_buyer_orders",
+        "attributeIndex": 5,
+        "attributeName": "fulfillment_status"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 251,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 196.09999999999997,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[10].width to at least 251px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_shipments\" attribute 8 \"estimated_delivery_date\" needs 217px of text but only 192px is available — For this attribute row's text capacity, set entities[14].width to at least 271px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_shipments",
+        "attributeIndex": 8,
+        "attributeName": "estimated_delivery_date"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 271,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 216.49999999999997,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[14].width to at least 271px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_payments\" attribute 6 \"provider_reference\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[15].width to at least 257px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_payments",
+        "attributeIndex": 6,
+        "attributeName": "provider_reference"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 257,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 202.39999999999998,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[15].width to at least 257px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tbd_user_payment_methods\" attribute 2 \"payment_method_type_ID\" needs 198px of text but only 192px is available — For this attribute row's text capacity, set entities[18].width to at least 252px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tbd_user_payment_methods",
+        "attributeIndex": 2,
+        "attributeName": "payment_method_type_ID"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 252,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 197.29999999999998,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[18].width to at least 252px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tbd_user_payment_methods\" attribute 4 \"provider_method_ref\" needs 209px of text but only 192px is available — For this attribute row's text capacity, set entities[18].width to at least 263px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tbd_user_payment_methods",
+        "attributeIndex": 4,
+        "attributeName": "provider_method_ref"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 263,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 209,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[18].width to at least 263px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_payment_methods\" attribute 3 \"payment_method_type_ID\" needs 198px of text but only 192px is available — For this attribute row's text capacity, set entities[19].width to at least 252px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_payment_methods",
+        "attributeIndex": 3,
+        "attributeName": "payment_method_type_ID"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 252,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 197.29999999999998,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[19].width to at least 252px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_payment_methods\" attribute 4 \"payment_reference\" needs 196px of text but only 192px is available — For this attribute row's text capacity, set entities[19].width to at least 250px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_payment_methods",
+        "attributeIndex": 4,
+        "attributeName": "payment_reference"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 250,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 195.79999999999998,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[19].width to at least 250px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_refunds\" attribute 8 \"provider_reference\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[20].width to at least 257px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_refunds",
+        "attributeIndex": 8,
+        "attributeName": "provider_reference"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 257,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 202.39999999999998,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[20].width to at least 257px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_cancellations\" attribute 3 \"cancellation_reason\" needs 209px of text but only 192px is available — For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_cancellations",
+        "attributeIndex": 3,
+        "attributeName": "cancellation_reason"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 263,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 209,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_cancellations\" attribute 4 \"cancellation_status\" needs 203px of text but only 192px is available — For this attribute row's text capacity, set entities[23].width to at least 257px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_cancellations",
+        "attributeIndex": 4,
+        "attributeName": "cancellation_status"
+      },
+      "evidence": {
+        "entityWidth": 246,
+        "requiredEntityWidth": 257,
+        "availableTextWidth": 192,
+        "requiredTextWidth": 202.7,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[23].width to at least 257px, preserving the attribute name, type and key roles."
+      ]
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "Relationship 13 id \"rel_14\" connects entity \"tbc_categories\" to itself — draw it between two entities or describe the self-reference in a card.",
+      "subject": {
+        "diagramType": "erd"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "Relationship 39 id \"rel_40\" connects entity \"tbd_address_components\" to itself — draw it between two entities or describe the self-reference in a card.",
+      "subject": {
+        "diagramType": "erd"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\mr-ecommerce.finalize.json",
+    "summaryReceipt": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\mr-ecommerce.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-10T03:22:45.731Z",
+  "durationMs": 1214,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-10T03:18:15.105Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-10T03:18:15.105Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  }
+}

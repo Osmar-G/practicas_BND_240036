@@ -49,6 +49,26 @@ docker compose down -v
 docker compose up --build
 ```
 
+## Despliegue en el VPS existente
+
+La API se integra al stack de las Unidades 1 y 2 sin crear bases nuevas. El
+compose `docker-compose.vps.yml` solo levanta el contenedor de la API y se
+conecta a PostgreSQL (`40456`) y MongoDB (`40459`) ya publicados.
+
+```bash
+cp .env.vps.example .env.vps
+nano .env.vps                 # secretos, credenciales y dominio
+ENV_FILE=.env.vps npm run check:connections
+docker compose -f docker-compose.vps.yml config --quiet
+docker compose -f docker-compose.vps.yml up -d --build
+docker compose -f docker-compose.vps.yml ps
+```
+
+- Puerto propuesto: `40462` (`API_HOST_PORT`), detrás de Caddy/Nginx con HTTPS.
+- `scripts/check-connections.js` verifica tablas, migraciones, colecciones, vistas e índices.
+- Guía completa, firewall, proxy inverso, persistencia y reversión: [docs/despliegue-vps.md](docs/despliegue-vps.md).
+- Manifiestos listos: `deploy/Caddyfile` y `deploy/nginx-api.conf`.
+
 ## Instalación local (sin Docker)
 
 1. Crea la base y el usuario en PostgreSQL, o ajusta `DATABASE_URL`/`POSTGRES_*` en `.env`.
@@ -59,7 +79,7 @@ npm.cmd install
 npm.cmd run db:migrate
 ```
 
-`db:migrate` ejecuta `sql/00_schema_postgresql.sql` a `sql/04_views.sql`. También puedes aplicar archivos concretos:
+`db:migrate` ejecuta todos los archivos `sql/*.sql` en orden alfabético (`00_schema_postgresql.sql` a `05_graphql_reader.sql`). También puedes aplicar archivos concretos:
 
 ```powershell
 node scripts/run-sql.js sql/00_schema_postgresql.sql sql/01_api_migration.sql
@@ -180,6 +200,17 @@ La especificación completa, con cuerpos, respuestas y ejemplos, está en `/docs
 | POST/PATCH/DELETE | `/catalogs/payment-method-types`, `/:id` | superadmin, admin, support |
 | GET | `/logs`, `/logs/sql`, `/logs/nosql`, `/logs/statistics`, `/logs/requests/:requestId` | superadmin, admin, support |
 
+### Simulación masiva (solo superadmin)
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| POST | `/simulation/users` | superadmin |
+| POST | `/simulation/products` | superadmin |
+| POST | `/simulation/orders` | superadmin |
+| POST | `/simulation/addresses`, `/simulation/reviews`, `/simulation/shipment-tracking` | superadmin |
+| POST | `/simulation/full` | superadmin |
+| GET | `/simulation/jobs/:id`, `/simulation/statistics` | superadmin |
+
 ## Roles
 
 Los siete roles de la guía son `superadmin`, `admin`, `seller`, `buyer`, `support`, `common` y `not_registered`. El rol `not_registered` representa al visitante anónimo y no se almacena en `db_users`. La matriz detallada está en [docs/roles.md](docs/roles.md).
@@ -193,43 +224,117 @@ Los siete roles de la guía son `superadmin`, `admin`, `seller`, `buyer`, `suppo
 - **Auditoría:** la API registra en `tb_logs` y `col_logs` con `request_id`, actor, rol, endpoint, resultado y duración. Los triggers de `03_audit_triggers.sql` auditan solo escrituras externas (por ejemplo, `psql`), no las de la API.
 - **Domicilios:** Mongo es la fuente de verdad; el espejo SQL se actualiza en la misma operación y se compensa si falla.
 
+## Simulación masiva
+
+Genera datos sintéticos coherentes sin Faker, con PRNG determinista por `seed`.
+Solo `superadmin`; cada ejecución devuelve `job_id`, conteos, duración y errores,
+y deja evidencia en `tb_logs`/`col_logs`.
+
+```http
+POST /api/v1/simulation/full
+Authorization: Bearer <JWT superadmin>
+Content-Type: application/json
+
+{
+  "users": 20,
+  "products": 20,
+  "orders": 20,
+  "addresses": 20,
+  "reviews": 20,
+  "tracking": 20,
+  "seed": 2026,
+  "batch_size": 10
+}
+```
+
+- Límites: `SIMULATION_MAX_COUNT`, `SIMULATION_MAX_BATCH`, `SIMULATION_JOB_RETENTION`.
+- Consulta posterior: `GET /simulation/jobs/{job_id}` y `GET /simulation/statistics`.
+- `statistics` reporta conteos SQL/NoSQL y `invalid_references` (documentos huérfanos).
+- Endpoints por etapa: `/users`, `/products`, `/orders`, `/addresses`, `/reviews`, `/shipment-tracking`.
+
+## MongoDB y GraphQL conservados
+
+- `mongodb/` contiene scripts reproducibles: usuarios y roles, validadores JSON Schema, seed opcional, índices, cinco vistas, pruebas CRUD y verificación. Ver [mongodb/README.md](mongodb/README.md).
+- `graphql/` conserva `getReviewsByProduct` y `addReview` con Apollo Server 4. La mutación valida el JWT de la API, deriva `user_id` del claim `sub`, valida producto/usuario en PostgreSQL y audita en `col_logs`. Ver [graphql/README.md](graphql/README.md).
+- Las cinco vistas MongoDB son `vw_domicilios_por_usuario`, `vw_resenas_por_producto`, `vw_seguimiento_actual`, `vw_bitacora_por_rol` y `vw_actividad_diaria`.
+
+## Pruebas
+
+| Comando | Cobertura | Evidencia |
+|---|---|---|
+| `npm run test:api` | Salud, Swagger, siete roles, autorización, CRUD SQL/NoSQL, integración, bitácoras y simulación. | `tests/results/api-*.json` |
+| `npm run test:load` | Simulación por etapas, determinismo, crecimiento y referencias huérfanas. | `tests/results/simulation-*.json` |
+| `npm run test:graphql` | Query, mutación denegada/autorizada y lectura cruzada REST/GraphQL. | `tests/results/graphql-*.json` |
+| `npm run check:connections` | Preflight de PostgreSQL/MongoDB del VPS. | Consola |
+
+Los casos `AU/SQL/NS/INT/GQL/SIM/LOG/VAL/VPS` están en [tests/cases.md](tests/cases.md) y las instrucciones en [tests/README.md](tests/README.md).
+
 ## Estructura del proyecto
 
 ```text
 API/
-├── docker-compose.yml
+├── docker-compose.yml            # local: API + PostgreSQL + MongoDB
+├── docker-compose.vps.yml        # VPS: solo API contra servicios existentes
 ├── Dockerfile
 ├── .env.example
+├── .env.vps.example
 ├── package.json
-├── scripts/                 # sintaxis, OpenAPI, seed, ejecución SQL
+├── deploy/
+│   ├── Caddyfile                 # HTTPS con Caddy
+│   └── nginx-api.conf            # alternativa Nginx + Certbot
+├── scripts/                      # sintaxis, OpenAPI, seed, SQL, conexiones
 ├── sql/
 │   ├── 00_schema_postgresql.sql
 │   ├── 01_api_migration.sql
 │   ├── 02_db_roles.sql
 │   ├── 03_audit_triggers.sql
-│   └── 04_views.sql
+│   ├── 04_views.sql
+│   └── 05_graphql_reader.sql
+├── mongodb/                      # scripts de la Unidad 2 + 5 vistas
+│   ├── 01_users_roles.js
+│   ├── 02_collections_schemas.js
+│   ├── 03_seed_data.js
+│   ├── 04_indexes.js
+│   ├── 05_views.js
+│   ├── 06_tests_crud.js
+│   └── 07_verify.js
+├── graphql/                      # Apollo Server conservado
+│   ├── src/index.js
+│   ├── Dockerfile
+│   └── .env.example
+├── tests/
+│   ├── run-api-tests.js
+│   ├── run-simulation.js
+│   ├── run-graphql-tests.js
+│   ├── cases.md
+│   └── results/                  # evidencia JSON
 ├── docs/
-│   ├── cobertura.md         # 26 tablas -> endpoints
-│   └── roles.md             # matriz de permisos
+│   ├── cobertura.md              # 26 tablas -> endpoints
+│   ├── despliegue-vps.md         # VPS, proxy, firewall, persistencia
+│   └── roles.md                  # matriz de permisos
 └── src/
     ├── app.js, server.js
-    ├── config/              # entorno y roles
-    ├── db/                  # PostgreSQL, Mongo, repositorio y esquemas
+    ├── config/                   # entorno y roles
+    ├── db/                       # PostgreSQL, Mongo, repositorio y esquemas
     ├── docs/openapi.js
-    ├── lib/                 # errores, validación, auditoría, acceso
-    ├── middleware/          # contexto, JWT, errores
-    ├── routes/              # routers por recurso
-    └── services/            # lógica de negocio
+    ├── lib/                      # errores, validación, auditoría, acceso
+    ├── middleware/               # contexto, JWT, errores
+    ├── routes/                   # routers por recurso
+    └── services/                 # lógica de negocio
 ```
 
 ## Scripts
 
 | Comando | Descripción |
 |---|---|
-| `npm run db:migrate` | Aplica `sql/*.sql` en orden alfabético. |
+| `npm run db:migrate` | Aplica todos los `sql/*.sql` en orden alfabético. |
 | `npm run seed:users` | Crea/actualiza una cuenta por rol. |
 | `npm run check` | Valida sintaxis de todos los `.js` y `.json`. |
+| `npm run check:connections` | Preflight de PostgreSQL y MongoDB. |
 | `npm run openapi` | Exporta `openapi.json` a la raíz. |
+| `npm run test:api` | Pruebas de aceptación de la API. |
+| `npm run test:load` | Prueba de simulación y carga. |
+| `npm run test:graphql` | Pruebas del servicio GraphQL. |
 | `npm start` / `npm run dev` | Arranca la API. |
 
 ## Seguridad y buenas prácticas
@@ -246,5 +351,9 @@ API/
 
 - [Cobertura de las 26 tablas](docs/cobertura.md)
 - [Matriz de roles](docs/roles.md)
+- [Despliegue en el VPS](docs/despliegue-vps.md)
+- [Scripts de MongoDB](mongodb/README.md)
+- [Servicio GraphQL](graphql/README.md)
+- [Casos de prueba](tests/cases.md)
 - Swagger UI: `http://localhost:4000/docs`
 - Modelo y prácticas del repositorio: [readme principal](../readme.md)

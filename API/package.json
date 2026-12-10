@@ -11,10 +11,17 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "check": "node scripts/check-syntax.js",
+    "check:connections": "node scripts/check-connections.js",
     "openapi": "node scripts/export-openapi.js",
     "db:migrate": "node scripts/run-sql.js",
+    "db:migrate:api": "node scripts/run-sql.js sql/01_api_migration.sql sql/03_audit_triggers.sql sql/04_views.sql",
+    "db:roles": "node scripts/run-sql.js sql/02_db_roles.sql sql/05_graphql_reader.sql",
     "db:sql": "node scripts/run-sql.js",
-    "seed:users": "node scripts/seed-users.js"
+    "seed:users": "node scripts/seed-users.js",
+    "test:api": "node tests/run-api-tests.js",
+    "test:load": "node tests/run-simulation.js",
+    "test:graphql": "node tests/run-graphql-tests.js",
+    "test:all": "node tests/run-all.js"
   },
   "dependencies": {
     "bcryptjs": "2.4.3",

@@ -1,0 +1,895 @@
+{
+  "run_id": "simmxgza1yt",
+  "base_url": "http://127.0.0.1:4011",
+  "generated_at": "2026-12-10T03:09:15.582Z",
+  "scenario": {
+    "users": 2,
+    "products": 2,
+    "orders": 2,
+    "addresses": 2,
+    "reviews": 2,
+    "tracking": 2,
+    "batch": 2,
+    "seed": 2026
+  },
+  "auth": {
+    "user": "superadmin@demo.mx",
+    "role": "superadmin"
+  },
+  "totals": {
+    "pass": 10,
+    "fail": 0,
+    "skip": 6
+  },
+  "checks": [
+    {
+      "name": "Login superadmin",
+      "status": "PASS",
+      "detail": "superadmin@demo.mx / superadmin",
+      "evidence": null
+    },
+    {
+      "name": "Simulacion users-mix",
+      "status": "PASS",
+      "detail": "4 registros en 8 ms, job sim-mxgza38w-b5747398",
+      "evidence": {
+        "users": 2,
+        "people": 2,
+        "roles": {
+          "common": 2
+        }
+      }
+    },
+    {
+      "name": "Job de usuarios recuperable",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "evidence": null
+    },
+    {
+      "name": "Simulacion products",
+      "status": "PASS",
+      "detail": "6 registros en 7 ms, job sim-mxgza3v9-f0986967",
+      "evidence": {
+        "products": 2,
+        "product_seller_links": 2,
+        "product_category_links": 2
+      }
+    },
+    {
+      "name": "Simulacion orders",
+      "status": "PASS",
+      "detail": "4 registros en 6 ms, job sim-mxgza4hy-8b1b4e4f",
+      "evidence": {
+        "orders": 2,
+        "order_items": 2
+      }
+    },
+    {
+      "name": "Simulacion addresses",
+      "status": "SKIP",
+      "detail": "HTTP 503 en 1632 ms",
+      "evidence": "{\"error\":{\"code\":\"DEPENDENCY_UNAVAILABLE\",\"message\":\"MongoDB no esta disponible para crear domicilios simulados\",\"details\":{\"message\":\"MongoDB no esta disponible para crear domicilios simulados\"},\"request_id\":\"req-simmxgza1yt\"}}"
+    },
+    {
+      "name": "Simulacion reviews",
+      "status": "SKIP",
+      "detail": "HTTP 503 en 1625 ms",
+      "evidence": "{\"error\":{\"code\":\"DEPENDENCY_UNAVAILABLE\",\"message\":\"MongoDB no esta disponible para crear resenas simuladas\",\"details\":{\"message\":\"MongoDB no esta disponible para crear resenas simuladas\"},\"request_id\":\"req-simmxgza1yt\"}}"
+    },
+    {
+      "name": "Simulacion tracking",
+      "status": "SKIP",
+      "detail": "HTTP 503 en 1641 ms",
+      "evidence": "{\"error\":{\"code\":\"DEPENDENCY_UNAVAILABLE\",\"message\":\"MongoDB no esta disponible para crear seguimientos simulados\",\"details\":{\"message\":\"MongoDB no esta disponible para crear seguimientos simulados\"},\"request_id\":\"req-simmxgza1yt\"}}"
+    },
+    {
+      "name": "Simulacion full",
+      "status": "SKIP",
+      "detail": "HTTP 503 en 1634 ms",
+      "evidence": "{\"error\":{\"code\":\"DEPENDENCY_UNAVAILABLE\",\"message\":\"MongoDB no esta disponible para crear domicilios simulados\",\"details\":{\"message\":\"MongoDB no esta disponible para crear domicilios simulados\"},\"request_id\":\"req-simmxgza1yt\"}}"
+    },
+    {
+      "name": "Determinismo con la misma semilla",
+      "status": "PASS",
+      "detail": "users=3 vs 3",
+      "evidence": null
+    },
+    {
+      "name": "Crecimiento de datos SQL",
+      "status": "PASS",
+      "detail": "usuarios +10, productos +4, pedidos +4",
+      "evidence": null
+    },
+    {
+      "name": "Auditoria SQL incrementada",
+      "status": "PASS",
+      "detail": "tb_logs 101 -> 118",
+      "evidence": null
+    },
+    {
+      "name": "MongoDB con documentos",
+      "status": "SKIP",
+      "detail": "MongoDB no disponible",
+      "evidence": null
+    },
+    {
+      "name": "Historial de jobs",
+      "status": "PASS",
+      "detail": "10 jobs recientes",
+      "evidence": null
+    },
+    {
+      "name": "Bitacora SQL de simulacion",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "evidence": null
+    },
+    {
+      "name": "Bitacora NoSQL de simulacion",
+      "status": "SKIP",
+      "detail": "HTTP 503",
+      "evidence": null
+    }
+  ],
+  "evidence": {
+    "statistics_before": {
+      "generated_at": "2026-12-10T03:09:02.544Z",
+      "sql": {
+        "users": 34,
+        "users_by_role": {
+          "admin": 1,
+          "buyer": 6,
+          "common": 10,
+          "seller": 15,
+          "superadmin": 1,
+          "support": 1
+        },
+        "products": 24,
+        "stock_units": 6131,
+        "categories": 4,
+        "orders": 20,
+        "orders_by_status": {
+          "Accepted": 3,
+          "Delivered": 8,
+          "Pending": 1,
+          "Preparing": 3,
+          "Sent": 5
+        },
+        "order_items": 26,
+        "address_mirrors": 0,
+        "audit_events": 101
+      },
+      "nosql": {
+        "status": "unavailable",
+        "warning": "MongoDB no disponible"
+      },
+      "jobs": [
+        {
+          "job_id": "sim-mxgz9wur-74181fff",
+          "type": "full",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 107,
+          "requested": {
+            "users": 1,
+            "products": 1,
+            "orders": 1,
+            "addresses": 1,
+            "reviews": 1,
+            "tracking": 1,
+            "seed": 107,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "started_at": "2026-12-10T03:08:55.059Z",
+          "duration_ms": 818
+        },
+        {
+          "job_id": "sim-mxgz9vlb-aed5641c",
+          "type": "shipment-tracking",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 106,
+          "requested": {
+            "count": 2,
+            "seed": 106,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear seguimientos simulados"
+          },
+          "started_at": "2026-12-10T03:08:53.423Z",
+          "duration_ms": 817
+        },
+        {
+          "job_id": "sim-mxgz9uby-f47f2592",
+          "type": "reviews",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 105,
+          "requested": {
+            "count": 2,
+            "seed": 105,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear resenas simuladas"
+          },
+          "started_at": "2026-12-10T03:08:51.790Z",
+          "duration_ms": 817
+        },
+        {
+          "job_id": "sim-mxgz9t2o-c44eee79",
+          "type": "addresses",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 104,
+          "requested": {
+            "count": 2,
+            "seed": 104,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "started_at": "2026-12-10T03:08:50.160Z",
+          "duration_ms": 803
+        },
+        {
+          "job_id": "sim-mxgz9sfs-4fb6462e",
+          "type": "orders",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 103,
+          "requested": {
+            "count": 2,
+            "seed": 103,
+            "batch_size": 2
+          },
+          "created": {
+            "orders": 2,
+            "order_items": 4,
+            "sample_ids": [
+              18,
+              19
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:08:49.336Z",
+          "duration_ms": 12,
+          "finished_at": "2026-12-10T03:08:49.348Z"
+        },
+        {
+          "job_id": "sim-mxgz9rt3-8d8edbbf",
+          "type": "products",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 102,
+          "requested": {
+            "count": 2,
+            "seed": 102,
+            "batch_size": 2
+          },
+          "created": {
+            "products": 2,
+            "product_seller_links": 2,
+            "product_category_links": 2,
+            "sample_ids": [
+              22,
+              23
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:08:48.519Z",
+          "duration_ms": 23,
+          "finished_at": "2026-12-10T03:08:48.542Z"
+        },
+        {
+          "job_id": "sim-mxgz9r61-93250f0f",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 101,
+          "requested": {
+            "count": 2,
+            "role": "common",
+            "seed": 101,
+            "batch_size": 2
+          },
+          "created": {
+            "users": 2,
+            "people": 2,
+            "roles": {
+              "common": 2
+            },
+            "sample_ids": [
+              59,
+              60
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:08:47.689Z",
+          "duration_ms": 11,
+          "finished_at": "2026-12-10T03:08:47.700Z"
+        },
+        {
+          "job_id": "sim-mxgz8z7m-5e5c0782",
+          "type": "full",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 107,
+          "requested": {
+            "users": 1,
+            "products": 1,
+            "orders": 1,
+            "addresses": 1,
+            "reviews": 1,
+            "tracking": 1,
+            "seed": 107,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "started_at": "2026-12-10T03:08:11.458Z",
+          "duration_ms": 814
+        },
+        {
+          "job_id": "sim-mxgz8xy6-510f9328",
+          "type": "shipment-tracking",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 106,
+          "requested": {
+            "count": 2,
+            "seed": 106,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear seguimientos simulados"
+          },
+          "started_at": "2026-12-10T03:08:09.822Z",
+          "duration_ms": 814
+        },
+        {
+          "job_id": "sim-mxgz8wow-fca79f84",
+          "type": "reviews",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 105,
+          "requested": {
+            "count": 2,
+            "seed": 105,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear resenas simuladas"
+          },
+          "started_at": "2026-12-10T03:08:08.192Z",
+          "duration_ms": 806
+        }
+      ],
+      "invalid_references": {}
+    },
+    "users-mix": {
+      "http_status": 201,
+      "duration_ms": 803,
+      "request": {
+        "count": 2,
+        "seed": 2026,
+        "batch_size": 2
+      },
+      "response": {
+        "data": {
+          "job_id": "sim-mxgza38w-b5747398",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2026,
+          "requested": {
+            "count": 2,
+            "seed": 2026,
+            "batch_size": 2
+          },
+          "created": {
+            "users": 2,
+            "people": 2,
+            "roles": {
+              "common": 2
+            },
+            "sample_ids": [
+              62,
+              63
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:03.344Z",
+          "duration_ms": 8,
+          "finished_at": "2026-12-10T03:09:03.352Z"
+        }
+      },
+      "error": null
+    },
+    "products": {
+      "http_status": 201,
+      "duration_ms": 817,
+      "request": {
+        "count": 2,
+        "seed": 2027,
+        "batch_size": 2
+      },
+      "response": {
+        "data": {
+          "job_id": "sim-mxgza3v9-f0986967",
+          "type": "products",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2027,
+          "requested": {
+            "count": 2,
+            "seed": 2027,
+            "batch_size": 2
+          },
+          "created": {
+            "products": 2,
+            "product_seller_links": 2,
+            "product_category_links": 2,
+            "sample_ids": [
+              25,
+              26
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:04.149Z",
+          "duration_ms": 7,
+          "finished_at": "2026-12-10T03:09:04.156Z"
+        }
+      },
+      "error": null
+    },
+    "orders": {
+      "http_status": 201,
+      "duration_ms": 816,
+      "request": {
+        "count": 2,
+        "seed": 2028,
+        "batch_size": 2
+      },
+      "response": {
+        "data": {
+          "job_id": "sim-mxgza4hy-8b1b4e4f",
+          "type": "orders",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2028,
+          "requested": {
+            "count": 2,
+            "seed": 2028,
+            "batch_size": 2
+          },
+          "created": {
+            "orders": 2,
+            "order_items": 2,
+            "sample_ids": [
+              21,
+              22
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:04.966Z",
+          "duration_ms": 6,
+          "finished_at": "2026-12-10T03:09:04.972Z"
+        }
+      },
+      "error": null
+    },
+    "addresses": {
+      "http_status": 503,
+      "duration_ms": 1632,
+      "request": {
+        "count": 2,
+        "seed": 2029,
+        "batch_size": 2
+      },
+      "response": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "MongoDB no esta disponible para crear domicilios simulados",
+          "details": {
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "request_id": "req-simmxgza1yt"
+        }
+      },
+      "error": null
+    },
+    "reviews": {
+      "http_status": 503,
+      "duration_ms": 1625,
+      "request": {
+        "count": 2,
+        "seed": 2030,
+        "batch_size": 2
+      },
+      "response": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "MongoDB no esta disponible para crear resenas simuladas",
+          "details": {
+            "message": "MongoDB no esta disponible para crear resenas simuladas"
+          },
+          "request_id": "req-simmxgza1yt"
+        }
+      },
+      "error": null
+    },
+    "tracking": {
+      "http_status": 503,
+      "duration_ms": 1641,
+      "request": {
+        "count": 2,
+        "seed": 2031,
+        "batch_size": 2
+      },
+      "response": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "MongoDB no esta disponible para crear seguimientos simulados",
+          "details": {
+            "message": "MongoDB no esta disponible para crear seguimientos simulados"
+          },
+          "request_id": "req-simmxgza1yt"
+        }
+      },
+      "error": null
+    },
+    "full": {
+      "http_status": 503,
+      "duration_ms": 1634,
+      "request": {
+        "users": 2,
+        "products": 2,
+        "orders": 2,
+        "addresses": 2,
+        "reviews": 2,
+        "tracking": 2,
+        "seed": 2036,
+        "batch_size": 2
+      },
+      "response": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "MongoDB no esta disponible para crear domicilios simulados",
+          "details": {
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "request_id": "req-simmxgza1yt"
+        }
+      },
+      "error": null
+    },
+    "statistics_after": {
+      "generated_at": "2026-12-10T03:09:13.955Z",
+      "sql": {
+        "users": 44,
+        "users_by_role": {
+          "admin": 1,
+          "buyer": 7,
+          "common": 18,
+          "seller": 16,
+          "superadmin": 1,
+          "support": 1
+        },
+        "products": 28,
+        "stock_units": 7296,
+        "categories": 4,
+        "orders": 24,
+        "orders_by_status": {
+          "Accepted": 4,
+          "Delivered": 9,
+          "Pending": 1,
+          "Preparing": 4,
+          "Sent": 6
+        },
+        "order_items": 33,
+        "address_mirrors": 0,
+        "audit_events": 118
+      },
+      "nosql": {
+        "status": "unavailable",
+        "warning": "MongoDB no disponible"
+      },
+      "jobs": [
+        {
+          "job_id": "sim-mxgzaat2-7c1f0ce8",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 4242,
+          "requested": {
+            "count": 3,
+            "role": "common",
+            "seed": 4242,
+            "batch_size": 3
+          },
+          "created": {
+            "users": 3,
+            "people": 3,
+            "roles": {
+              "common": 3
+            },
+            "sample_ids": [
+              69,
+              70,
+              71
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:13.142Z",
+          "duration_ms": 8,
+          "finished_at": "2026-12-10T03:09:13.150Z"
+        },
+        {
+          "job_id": "sim-mxgzaa66-2730aae9",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 4242,
+          "requested": {
+            "count": 3,
+            "role": "common",
+            "seed": 4242,
+            "batch_size": 3
+          },
+          "created": {
+            "users": 3,
+            "people": 3,
+            "roles": {
+              "common": 3
+            },
+            "sample_ids": [
+              66,
+              67,
+              68
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:12.319Z",
+          "duration_ms": 9,
+          "finished_at": "2026-12-10T03:09:12.328Z"
+        },
+        {
+          "job_id": "sim-mxgza8ws-84e550a6",
+          "type": "full",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2036,
+          "requested": {
+            "users": 2,
+            "products": 2,
+            "orders": 2,
+            "addresses": 2,
+            "reviews": 2,
+            "tracking": 2,
+            "seed": 2036,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "started_at": "2026-12-10T03:09:10.684Z",
+          "duration_ms": 810
+        },
+        {
+          "job_id": "sim-mxgza7n6-2c2ce2ec",
+          "type": "shipment-tracking",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2031,
+          "requested": {
+            "count": 2,
+            "seed": 2031,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear seguimientos simulados"
+          },
+          "started_at": "2026-12-10T03:09:09.042Z",
+          "duration_ms": 823
+        },
+        {
+          "job_id": "sim-mxgza6e0-8d49de56",
+          "type": "reviews",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2030,
+          "requested": {
+            "count": 2,
+            "seed": 2030,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear resenas simuladas"
+          },
+          "started_at": "2026-12-10T03:09:07.416Z",
+          "duration_ms": 801
+        },
+        {
+          "job_id": "sim-mxgza54m-b6d49d1f",
+          "type": "addresses",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2029,
+          "requested": {
+            "count": 2,
+            "seed": 2029,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "started_at": "2026-12-10T03:09:05.782Z",
+          "duration_ms": 808
+        },
+        {
+          "job_id": "sim-mxgza4hy-8b1b4e4f",
+          "type": "orders",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2028,
+          "requested": {
+            "count": 2,
+            "seed": 2028,
+            "batch_size": 2
+          },
+          "created": {
+            "orders": 2,
+            "order_items": 2,
+            "sample_ids": [
+              21,
+              22
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:04.966Z",
+          "duration_ms": 6,
+          "finished_at": "2026-12-10T03:09:04.972Z"
+        },
+        {
+          "job_id": "sim-mxgza3v9-f0986967",
+          "type": "products",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2027,
+          "requested": {
+            "count": 2,
+            "seed": 2027,
+            "batch_size": 2
+          },
+          "created": {
+            "products": 2,
+            "product_seller_links": 2,
+            "product_category_links": 2,
+            "sample_ids": [
+              25,
+              26
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:04.149Z",
+          "duration_ms": 7,
+          "finished_at": "2026-12-10T03:09:04.156Z"
+        },
+        {
+          "job_id": "sim-mxgza38w-b5747398",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2026,
+          "requested": {
+            "count": 2,
+            "seed": 2026,
+            "batch_size": 2
+          },
+          "created": {
+            "users": 2,
+            "people": 2,
+            "roles": {
+              "common": 2
+            },
+            "sample_ids": [
+              62,
+              63
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-10T03:09:03.344Z",
+          "duration_ms": 8,
+          "finished_at": "2026-12-10T03:09:03.352Z"
+        },
+        {
+          "job_id": "sim-mxgz9wur-74181fff",
+          "type": "full",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 107,
+          "requested": {
+            "users": 1,
+            "products": 1,
+            "orders": 1,
+            "addresses": 1,
+            "reviews": 1,
+            "tracking": 1,
+            "seed": 107,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": "DEPENDENCY_UNAVAILABLE",
+            "message": "MongoDB no esta disponible para crear domicilios simulados"
+          },
+          "started_at": "2026-12-10T03:08:55.059Z",
+          "duration_ms": 818
+        }
+      ],
+      "invalid_references": {}
+    },
+    "jobs": {
+      "users": "sim-mxgza38w-b5747398",
+      "products": "sim-mxgza3v9-f0986967",
+      "orders": "sim-mxgza4hy-8b1b4e4f",
+      "addresses": null,
+      "reviews": null,
+      "tracking": null,
+      "full": null
+    }
+  }
+}

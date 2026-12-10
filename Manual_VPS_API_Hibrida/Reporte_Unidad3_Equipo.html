@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reporte Unidad 3 · API REST híbrida E-Commerce</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink:#15202b; --muted:#5b6b7c; --brand:#0b5cad; --brand2:#0a7d73; --line:#cfd8e3; --soft:#f4f7fb; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { color: var(--brand); margin: 0 0 8px; line-height: 1.2; }
+  h1 { font-size: 26pt; }
+  h2 { font-size: 16pt; border-bottom: 2px solid var(--brand); padding-bottom: 4px; margin-top: 22px; page-break-after: avoid; }
+  h3 { font-size: 12pt; color: var(--brand2); margin-top: 14px; page-break-after: avoid; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9pt; page-break-inside: avoid; }
+  th { background: var(--brand); color: #fff; text-align: left; padding: 5px 6px; font-weight: 600; }
+  td { border: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--soft); }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #eef3f9; padding: 1px 3px; border-radius: 3px; }
+  pre { background: #0f1b2a; color: #e8eef7; padding: 10px 12px; border-radius: 6px; font-size: 8.4pt; overflow: auto; page-break-inside: avoid; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  .cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+  .cover .seal { width: 88px; height: 88px; border: 3px solid var(--brand); border-radius: 50%; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--brand); font-size: 13pt; }
+  .cover .sub { color: var(--muted); font-size: 11pt; }
+  .cover .meta { margin: 26px auto 0; max-width: 520px; text-align: left; }
+  .cover .meta td { background: #fff !important; }
+  .tag { display: inline-block; background: #e6f2ee; color: #0a6b62; border: 1px solid #b9ded6; border-radius: 999px; padding: 2px 9px; font-size: 8pt; margin: 1px 3px 1px 0; }
+  .note { border-left: 4px solid var(--brand2); background: #f0f8f6; padding: 8px 12px; margin: 10px 0; }
+  .warn { border-left: 4px solid #b26a00; background: #fff7e8; padding: 8px 12px; margin: 10px 0; }
+  .kpi { display: flex; gap: 10px; margin: 10px 0; }
+  .kpi div { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 8px; text-align: center; background: var(--soft); }
+  .kpi b { display: block; font-size: 16pt; color: var(--brand); }
+  .kpi span { font-size: 8pt; color: var(--muted); }
+  .pagebreak { page-break-before: always; }
+  .toc li { margin: 4px 0; }
+  .small { font-size: 8.5pt; color: var(--muted); }
+  .ok { color: #0a7d42; font-weight: 600; }
+  .pending { color: #b26a00; font-weight: 600; }
+  .fail { color: #b00020; font-weight: 600; }
+  footer { margin-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PORTADA ============================== -->
+<section class="cover">
+  <div class="seal">UTXJ</div>
+  <div class="sub">Universidad Tecnológica de Xicotepec de Juárez</div>
+  <div class="sub">Ingeniería en Tecnologías de la Información e Innovación Digital</div>
+  <h1 style="margin-top:18px;">API REST híbrida E-Commerce</h1>
+  <p style="font-size:14pt;color:#0a7d73;margin:4px 0 18px;">PostgreSQL + MongoDB · JWT · Docker · VPS</p>
+  <p class="sub">Optativa I · Bases de Datos en la Nube · Unidad 3</p>
+  <p class="sub">Práctica: integración, despliegue y verificación de una API híbrida</p>
+  <table class="meta">
+    <tr><th>Equipo</th><td>Equipo 7B-ITIID</td></tr>
+    <tr><th>Integrantes</th><td>[Integrante 1] · [Integrante 2] · [Integrante 3]</td></tr>
+    <tr><th>Grupo</th><td>7B-ITIID</td></tr>
+    <tr><th>Docente</th><td>[Nombre del docente]</td></tr>
+    <tr><th>Fecha</th><td>Diciembre de 2026</td></tr>
+    <tr><th>Repositorio</th><td>practicas_BND_240036 · rama <code>Manual_VPS_API_Hibrida</code></td></tr>
+  </table>
+</section>
+
+<!-- ============================== ÍNDICE ============================== -->
+<h2>Índice</h2>
+<ol class="toc">
+  <li>Portada</li>
+  <li>Índice</li>
+  <li>Descripción
+    <ul>
+      <li>Contexto E-Commerce y objetivo</li>
+      <li>Alcance y decisiones de arquitectura</li>
+      <li>Tecnologías y estructura del repositorio</li>
+    </ul>
+  </li>
+  <li>Desarrollo
+    <ul>
+      <li>VPS y Docker Compose</li>
+      <li>Modelo relacional, Schemas NoSQL y diccionarios</li>
+      <li>Roles, JWT y control de acceso</li>
+      <li>CRUD SQL y NoSQL</li>
+      <li>Integración híbrida y fallo parcial</li>
+      <li>GraphQL conservado</li>
+      <li>Simulación masiva y auditoría</li>
+    </ul>
+  </li>
+  <li>Pruebas y resultados
+    <ul>
+      <li>Matriz de cobertura</li>
+      <li>Casos ejecutados y evidencia</li>
+      <li>Swagger, permisos, conteos y tiempos</li>
+      <li>Persistencia y verificación remota</li>
+    </ul>
+  </li>
+  <li>Control de versiones</li>
+  <li>Conclusiones</li>
+</ol>
+
+<div class="note">
+  <b>Resumen ejecutivo.</b> Se construyó y validó localmente una API REST versionada en
+  <code>/api/v1</code> con 64 rutas documentadas, autenticación JWT, siete roles, CRUD sobre
+  26 tablas PostgreSQL y cuatro colecciones MongoDB, cinco vistas NoSQL, simulación masiva
+  determinista, auditoría correlacionada en <code>tb_logs</code>/<code>col_logs</code> y un
+  servicio GraphQL conservado. La API se integró al stack existente del VPS mediante
+  <code>docker-compose.vps.yml</code>, sin crear bases nuevas. Las pruebas automatizadas
+  locales finalizaron con <b>0 fallos obligatorios</b>; los casos dependientes de MongoDB
+  quedaron en <span class="pending">SKIP</span> por no haber un MongoDB local, y el
+  despliegue remoto queda sujeto a las credenciales y al acceso SSH del VPS.
+</div>
+
+<!-- ============================== 3. DESCRIPCIÓN ============================== -->
+<div class="pagebreak"></div>
+<h2>3. Descripción</h2>
+
+<h3>3.1 Contexto E-Commerce y objetivo</h3>
+<p>La práctica da continuidad al modelo E-Commerce de las Unidades 1 y 2. El objetivo es
+exponer los datos relacionales y documentales mediante una API segura, reproducible y
+observable, desplegada en el VPS del equipo y accesible por HTTPS.</p>
+<p>Resultados esperados: autenticación JWT, autorización por siete roles, CRUD de negocio,
+operaciones híbridas coherentes, generación masiva de datos sintéticos y trazabilidad
+correlacionada entre ambos motores.</p>
+
+<h3>3.2 Alcance y decisiones de arquitectura</h3>
+<table>
+  <tr><th>Decisión</th><th>Implementación</th></tr>
+  <tr><td>Persistencia</td><td>PostgreSQL conserva el modelo relacional; MongoDB conserva domicilios, reseñas, seguimiento y bitácora NoSQL.</td></tr>
+  <tr><td>Domicilios</td><td>MongoDB es la fuente de verdad; <code>tb_user_addresses</code> es espejo SQL para las llaves numéricas de envíos.</td></tr>
+  <tr><td>Pedidos</td><td>Transacción SQL con descuento de stock; seguimiento Mongo posterior. Si Mongo falla, responde <code>200/202</code> con <code>tracking_pending: true</code>.</td></tr>
+  <tr><td>Idempotencia</td><td><code>Idempotency-Key</code> en <code>POST /orders</code> con columna <code>idempotency_key</code>.</td></tr>
+  <tr><td>Auditoría</td><td>Registro de aplicación en <code>tb_logs</code> y <code>col_logs</code> con <code>request_id</code>, actor, rol, resultado y duración. Triggers SQL solo para escrituras externas.</td></tr>
+  <tr><td>Simulación</td><td>PRNG determinista por <code>seed</code>, lotes configurables, job en memoria, evidencia en bitácoras; sin Faker.</td></tr>
+  <tr><td>GraphQL</td><td>Se conserva <code>getReviewsByProduct</code> y <code>addReview</code>, con JWT de la API y validación de referencias en PostgreSQL.</td></tr>
+  <tr><td>VPS</td><td>La API se conecta a los puertos publicados <code>40456</code> (PostgreSQL) y <code>40459</code> (MongoDB); publica <code>40462</code> y queda detrás de Caddy/Nginx.</td></tr>
+</table>
+
+<h3>3.3 Tecnologías y estructura</h3>
+<div class="kpi">
+  <div><b>Node.js 20</b><span>Express 4 · pg · mongodb</span></div>
+  <div><b>26</b><span>tablas PostgreSQL</span></div>
+  <div><b>4</b><span>colecciones MongoDB</span></div>
+  <div><b>7</b><span>roles funcionales</span></div>
+  <div><b>64</b><span>rutas OpenAPI</span></div>
+</div>
+<p>Dependencias principales: <code>express</code>, <code>pg</code>, <code>mongodb</code>,
+<code>zod</code>, <code>bcryptjs</code>, <code>jsonwebtoken</code>, <code>helmet</code>,
+<code>express-rate-limit</code> y <code>swagger-ui-express</code>. El servicio GraphQL usa
+Apollo Server 4.</p>
+<pre><code>Manual_VPS_API_Hibrida/
+  Reporte_Unidad3_Equipo.pdf
+  docker-compose.yml
+  .env.example
+  api/          Dockerfile, código y dependencias fijadas
+  sql/          esquema, migración, roles, triggers, vistas
+  mongodb/      schemas, índices, vistas y scripts
+  graphql/      servicio Apollo conservado
+  docs/         OpenAPI, arquitectura, cobertura, despliegue
+  tests/        casos, scripts y resultados
+</code></pre>
+
+<!-- ============================== 4. DESARROLLO ============================== -->
+<div class="pagebreak"></div>
+<h2>4. Desarrollo</h2>
+
+<h3>4.1 VPS y Docker Compose</h3>
+<p>El VPS conserva PostgreSQL, pgAdmin, MongoDB con autenticación, Mongo Express y
+GraphQL. La API se agrega como un servicio adicional y no crea bases ni volúmenes nuevos.</p>
+<table>
+  <tr><th>Servicio</th><th>Puerto host</th><th>Uso</th></tr>
+  <tr><td>PostgreSQL (Unidad 1)</td><td>40456</td><td>Base <code>ecommerce_sql</code></td></tr>
+  <tr><td>pgAdmin</td><td>40458</td><td>Administración SQL</td></tr>
+  <tr><td>MongoDB (Unidad 2)</td><td>40459</td><td>Base <code>ecommerce_nosql</code></td></tr>
+  <tr><td>Mongo Express</td><td>40460</td><td>Administración NoSQL</td></tr>
+  <tr><td>GraphQL</td><td>40461</td><td><code>/graphql</code></td></tr>
+  <tr><td><b>API REST (nueva)</b></td><td><b>40462</b></td><td><code>/api/v1</code>, <code>/docs</code>, <code>/health</code></td></tr>
+</table>
+<p>El compose usa <code>extra_hosts: host.docker.internal:host-gateway</code> para llegar a
+los puertos publicados. La alternativa por red interna está documentada en
+<code>docs/despliegue-vps.md</code>. Caddy obtiene el certificado HTTPS automáticamente;
+Nginx + Certbot se incluye como alternativa.</p>
+
+<h3>4.2 Modelo relacional, Schemas NoSQL y diccionarios</h3>
+<p>El esquema PostgreSQL define 26 tablas con llaves, restricciones, índices y estados.
+La migración <code>01_api_migration.sql</code> agrega <code>buyer_ID</code> e
+<code>idempotency_key</code> a <code>tb_buyer_orders</code>. Los scripts
+<code>02_db_roles.sql</code>, <code>03_audit_triggers.sql</code>, <code>04_views.sql</code>
+y <code>05_graphql_reader.sql</code> completan roles, triggers, seis vistas SQL y una cuenta
+de solo lectura para GraphQL.</p>
+<p>MongoDB conserva cuatro colecciones con validadores <code>$jsonSchema</code>:
+<code>col_users_adress</code>, <code>col_products_reviews</code>,
+<code>col_shipment_tracking</code> y <code>col_logs</code>. Se crean índices de consulta,
+unicidad de reseña activa y cinco vistas de reporte.</p>
+<table>
+  <tr><th>Vista MongoDB</th><th>Contenido</th></tr>
+  <tr><td><code>vw_domicilios_por_usuario</code></td><td>Total, predeterminados, ciudades y última actualización.</td></tr>
+  <tr><td><code>vw_resenas_por_producto</code></td><td>Promedio, total y reseñas verificadas.</td></tr>
+  <tr><td><code>vw_seguimiento_actual</code></td><td>Estado actual, transportista y último evento.</td></tr>
+  <tr><td><code>vw_bitacora_por_rol</code></td><td>Eventos por rol, operación y resultado.</td></tr>
+  <tr><td><code>vw_actividad_diaria</code></td><td>Actividad por fecha, colección y motor.</td></tr>
+</table>
+
+<h3>4.3 Roles, JWT y control de acceso</h3>
+<p>Los roles son <code>superadmin</code>, <code>admin</code>, <code>seller</code>,
+<code>buyer</code>, <code>support</code>, <code>common</code> y <code>not_registered</code>.
+El visitante anónimo no se almacena en <code>db_users</code>. El registro público siempre
+crea <code>common</code>. Solo un superadmin puede asignar el rol <code>superadmin</code>.</p>
+<p>El JWT propio incluye <code>sub</code>, correo, nick, rol, emisor y expiración. Las rutas
+protegidas validan firma y rol; los recursos ajenos se filtran por propietario, vendedor o
+staff. Las contraseñas usan bcrypt y nunca se devuelven.</p>
+
+<h3>4.4 CRUD SQL y NoSQL</h3>
+<table>
+  <tr><th>Bloque</th><th>Recursos</th></tr>
+  <tr><td>Identidad</td><td><code>/auth</code>, <code>/users</code>, <code>/users/:id/profile</code>, domicilios.</td></tr>
+  <tr><td>Catálogo</td><td><code>/products</code>, <code>/categories</code>, vendedores y reseñas.</td></tr>
+  <tr><td>Compra</td><td><code>/cart</code>, <code>/orders</code>, pagos, envíos, devoluciones y cancelaciones.</td></tr>
+  <tr><td>Posventa</td><td><code>/wishlist</code>, <code>/payment-methods</code>, métodos de pago y catálogos.</td></tr>
+  <tr><td>Observabilidad</td><td><code>/logs</code>, <code>/logs/sql</code>, <code>/logs/nosql</code>, <code>/logs/statistics</code> y <code>/logs/requests/:requestId</code>.</td></tr>
+</table>
+<p>Todas las consultas SQL son parametrizadas. Los payloads se validan con Zod y se rechazan
+campos no permitidos. La paginación tiene límite máximo y ordenamiento estable.</p>
+
+<h3>4.5 Integración híbrida y fallo parcial</h3>
+<p><b>Pedido:</b> se valida comprador, vendedor, producto, stock y dirección; se crea la
+cabecera y el detalle en una transacción; se descuenta stock; luego se crea el seguimiento
+en Mongo. Si Mongo no responde, la API responde con <code>tracking_pending: true</code> y el
+pedido SQL queda confirmado. La idempotencia evita duplicados al reintentar.</p>
+<p><b>Domicilio:</b> se inserta en Mongo y se refleja en <code>tb_user_addresses</code>. Si
+el espejo SQL falla, se compensa el documento para no dejar referencias inconsistentes.</p>
+<p><b>Reseña:</b> se valida que el producto exista y esté activo; se evita una segunda reseña
+activa del mismo usuario y producto; la compra verificada se calcula contra pedidos entregados.</p>
+
+<h3>4.6 GraphQL conservado</h3>
+<p>El servicio Apollo conserva la consulta <code>getReviewsByProduct</code> y la mutación
+<code>addReview</code>. La mutación exige un JWT emitido por la API, deriva <code>user_id</code>
+del claim <code>sub</code> —nunca del cliente—, valida producto y usuario activos en
+PostgreSQL, evita duplicados y registra el intento en <code>col_logs</code> con
+<code>engine: "graphql"</code>.</p>
+<pre><code>mutation {
+  addReview(product_id: 5, rating: 5, comment: "Reseña desde GraphQL") {
+    _id success message
+  }
+}</code></pre>
+
+<h3>4.7 Simulación masiva y auditoría</h3>
+<p>La simulación es síncrona, parametrizable y exclusiva del superadmin. Genera usuarios,
+productos, pedidos, domicilios, reseñas y seguimiento con un PRNG determinista. Cada job
+devuelve <code>job_id</code>, conteos, duración y errores; la evidencia se registra en
+<code>tb_logs</code> y <code>col_logs</code>. Los límites se controlan con
+<code>SIMULATION_MAX_COUNT</code>, <code>SIMULATION_MAX_BATCH</code> y
+<code>SIMULATION_JOB_RETENTION</code>.</p>
+<p>La auditoría de aplicación registra cada operación con <code>request_id</code>, actor,
+rol, endpoint, método, resultado, código HTTP, duración y datos antes/después cuando aplica.
+Los triggers SQL auditan solo escrituras externas para no duplicar los eventos de la API.</p>
+
+<!-- ============================== 5. PRUEBAS ============================== -->
+<div class="pagebreak"></div>
+<h2>5. Pruebas y resultados</h2>
+
+<h3>5.1 Matriz de cobertura</h3>
+<p>La matriz completa está en <code>docs/cobertura.md</code> y <code>tests/cases.md</code>.
+Resumen:</p>
+<table>
+  <tr><th>Grupo</th><th>Casos</th><th>Cobertura</th><th>Automatización</th></tr>
+  <tr><td>Identidad y autorización</td><td>AU-01 a AU-08</td><td>Login, JWT, siete roles, escalamiento, recursos ajenos.</td><td><span class="ok">Sí</span></td></tr>
+  <tr><td>SQL</td><td>SQL-01 a SQL-10</td><td>Usuarios, perfiles, productos, categorías y límites.</td><td><span class="ok">Sí</span> (SQL-10 manual)</td></tr>
+  <tr><td>NoSQL</td><td>NS-01 a NS-12</td><td>Domicilios, reseñas, seguimiento y baja lógica.</td><td><span class="ok">Sí</span> (requiere MongoDB)</td></tr>
+  <tr><td>Integración</td><td>INT-01 a INT-05</td><td>Perfil+direcciones, producto+reseñas, pedido+seguimiento, fallo parcial.</td><td><span class="ok">Parcial</span></td></tr>
+  <tr><td>GraphQL</td><td>GQL-01, GQL-02</td><td>Query, mutación autorizada/denegada y lectura cruzada.</td><td><span class="ok">Sí</span></td></tr>
+  <tr><td>Simulación</td><td>SIM-01 a SIM-05</td><td>Etapas, simulación completa, determinismo y límites.</td><td><span class="ok">Sí</span></td></tr>
+  <tr><td>Bitácoras</td><td>LOG-01 a LOG-06</td><td>SQL/NoSQL, CRUD, denegados, correlación y acceso restringido.</td><td><span class="ok">Sí</span> (LOG-04 manual)</td></tr>
+  <tr><td>Validación</td><td>VAL-01, VAL-02</td><td>Payload inválido, ID inexistente y paginación.</td><td><span class="ok">Parcial</span></td></tr>
+  <tr><td>VPS</td><td>VPS-01 a VPS-03</td><td>Swagger externo, persistencia y servicios.</td><td><span class="pending">Pendiente de VPS</span></td></tr>
+</table>
+
+<h3>5.2 Casos ejecutados y evidencia</h3>
+<p>Los scripts no requieren dependencias adicionales y escriben JSON en
+<code>tests/results/</code>. La corrida local se ejecutó contra PostgreSQL 18 en un clúster
+temporal; MongoDB no estaba disponible en el equipo de desarrollo, por lo que los casos
+NoSQL se marcaron <code>SKIP</code>.</p>
+<table>
+  <tr><th>Comando</th><th>Resultado local</th><th>Observaciones</th></tr>
+  <tr><td><code>npm run check</code></td><td class="ok">67 archivos, 0 errores</td><td>Incluye CommonJS, ESM de GraphQL y JSON.</td></tr>
+  <tr><td><code>npm run openapi</code></td><td class="ok">64 rutas</td><td>Contrato exportado a <code>openapi.json</code>.</td></tr>
+  <tr><td><code>npm run test:api</code></td><td class="ok">56 PASS · 0 FAIL · 10 SKIP</td><td>SKIP por MongoDB ausente; el pedido respondió <code>tracking_pending: true</code>.</td></tr>
+  <tr><td><code>npm run test:load</code></td><td class="ok">10 PASS · 0 FAIL · 6 SKIP</td><td>Crecimiento SQL: usuarios +10, productos +4, pedidos +4; auditoría +17 eventos.</td></tr>
+  <tr><td><code>npm run test:graphql</code></td><td class="pending">Pendiente</td><td>Requiere servicio GraphQL y MongoDB del VPS.</td></tr>
+  <tr><td><code>npm run check:connections</code></td><td class="pending">Pendiente</td><td>Requiere <code>.env.vps</code> y acceso al VPS.</td></tr>
+</table>
+
+<div class="warn">
+  <b>Honestidad de la evidencia.</b> El despliegue remoto no se ejecutó porque el entorno de
+  desarrollo no cuenta con credenciales ni acceso SSH al VPS. El reporte distingue los
+  resultados locales comprobados de los casos remotos pendientes; no se presentan capturas
+  ni salidas inventadas.
+</div>
+
+<h3>5.3 Swagger, permisos, conteos y tiempos</h3>
+<ul>
+  <li><b>Swagger:</b> <code>GET /docs</code> responde HTML y <code>GET /openapi.json</code> expone 64 rutas con seguridad Bearer JWT.</li>
+  <li><b>Salud:</b> <code>GET /health</code> responde <code>200</code> con <code>status: "degraded"</code> cuando Mongo no está disponible, sin secretos.</li>
+  <li><b>Permisos:</b> buyer recibe <code>403</code> en <code>/users</code>; support lee usuarios pero recibe <code>403</code> al intentar cambiar roles; admin opera usuarios; superadmin accede a simulación.</li>
+  <li><b>Conteos:</b> la simulación local creció a 34 usuarios, 24 productos y 20 pedidos, con 101 eventos de <code>tb_logs</code> al final de la corrida.</li>
+  <li><b>Tiempos:</b> login ≈ 0.8 s con bcrypt; CRUD ≈ 5–20 ms; simulación de usuarios/productos/pedidos ≈ 6–8 ms por lote en el clúster temporal.</li>
+</ul>
+
+<h3>5.4 Persistencia y verificación remota (protocolo)</h3>
+<ol>
+  <li>Respaldar PostgreSQL y MongoDB antes de desplegar.</li>
+  <li>Copiar el proyecto, completar <code>.env.vps</code> y ejecutar <code>npm run check:connections</code>.</li>
+  <li>Levantar con <code>docker compose -f docker-compose.vps.yml up -d --build</code>.</li>
+  <li>Abrir Swagger por HTTPS desde una red externa y ejecutar una petición real.</li>
+  <li>Reiniciar sin borrar volúmenes: <code>docker compose ... restart</code> y comprobar que los datos persisten. No usar <code>down -v</code>.</li>
+  <li>Detener MongoDB y confirmar <code>tracking_pending: true</code> en <code>POST /orders</code>; reactivarlo y verificar recuperación.</li>
+  <li>Correlacionar una escritura con <code>GET /logs/requests/{requestId}</code>.</li>
+</ol>
+
+<!-- ============================== 6. VERSIONES ============================== -->
+<div class="pagebreak"></div>
+<h2>6. Control de versiones</h2>
+<table>
+  <tr><th>Elemento</th><th>Valor</th></tr>
+  <tr><td>Repositorio</td><td><code>practicas_BND_240036</code></td></tr>
+  <tr><td>Rama de entrega</td><td><code>Manual_VPS_API_Hibrida</code></td></tr>
+  <tr><td>Rama de desarrollo</td><td><code>ApiHibrida</code></td></tr>
+  <tr><td>Cambios principales</td><td>API completa, simulación, scripts MongoDB, GraphQL, compose VPS, pruebas y documentación.</td></tr>
+  <tr><td>Archivos nuevos</td><td><code>docker-compose.vps.yml</code>, <code>.env.vps.example</code>, <code>deploy/</code>, <code>mongodb/</code>, <code>graphql/</code>, <code>tests/</code>, <code>sql/05_graphql_reader.sql</code>.</td></tr>
+  <tr><td>Dependencias</td><td><code>package-lock.json</code> y <code>graphql/package.json</code> con versiones fijadas.</td></tr>
+  <tr><td>Secretos</td><td>No se versionan <code>.env</code> reales, JWT, contraseñas ni claves privadas.</td></tr>
+</table>
+<p>Commits sugeridos para la entrega:</p>
+<pre><code>feat(api): simulacion masiva y limites configurables
+feat(vps): compose, proxy inverso y preflight de conexiones
+feat(mongodb): schemas, indices, vistas y scripts de verificacion
+feat(graphql): servicio Apollo con JWT y auditoria
+test(api): casos, simulacion y evidencias JSON
+docs(unidad3): reporte, cobertura y despliegue en VPS</code></pre>
+
+<!-- ============================== 7. CONCLUSIONES ============================== -->
+<h2>7. Conclusiones</h2>
+<p>La integración de PostgreSQL y MongoDB mediante una API intermedia permite conservar la
+integridad transaccional del modelo relacional y aprovechar la flexibilidad documental para
+domicilios, reseñas y seguimiento. La decisión de mantener un espejo SQL para direcciones y
+de responder con <code>tracking_pending</code> ante fallos de Mongo evita perder pedidos y
+hace explícita la consistencia eventual.</p>
+<p>La auditoría con <code>request_id</code> demostró ser el mecanismo más útil para explicar
+una operación híbrida: permite reconstruir qué ocurrió en ambos motores sin exponer secretos.
+La simulación determinista facilita repetir escenarios y comparar conteos.</p>
+<p><b>Dificultades:</b> la ausencia de MongoDB y Docker en el equipo local obligó a validar
+primero la capa SQL y a dejar los casos NoSQL en <code>SKIP</code>; la falta de credenciales
+y acceso SSH impidió ejecutar el despliegue remoto. <b>Mejoras:</b> completar la corrida en
+el VPS, automatizar la rotación de secretos, añadir un job asíncrono persistente para
+simulaciones muy grandes y monitorear la latencia de Mongo con alertas.</p>
+
+<footer>
+  Reporte técnico · Unidad 3 · Optativa I · Bases de Datos en la Nube · UTXJ ·
+  Evidencias reproducibles en <code>tests/results/</code>.
+</footer>
+
+</body>
+</html>

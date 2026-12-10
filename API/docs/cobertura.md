@@ -96,3 +96,60 @@ El modelo de la Unidad 1/2 contiene **26 tablas**; la guía de la Unidad 3 menci
 | `GET /products/:id/detail` | Producto, categorías y vendedores. | Resumen de reseñas. |
 | `GET /users/:id/profile` | Usuario y persona. | Domicilios del usuario. |
 | `GET /logs` | Eventos de `tb_logs`. | Eventos de `col_logs`, unificados y paginados. |
+
+## Vistas MongoDB (`mongodb/05_views.js`)
+
+| Vista | Fuente | Uso |
+|---|---|---|
+| `vw_domicilios_por_usuario` | `col_users_adress` | Total de domicilios, predeterminados y ciudades por usuario. |
+| `vw_resenas_por_producto` | `col_products_reviews` | Promedio, total y reseñas verificadas por producto. |
+| `vw_seguimiento_actual` | `col_shipment_tracking` | Estado actual, transportista y último evento por pedido. |
+| `vw_bitacora_por_rol` | `col_logs` | Conteo por rol, operación y resultado. |
+| `vw_actividad_diaria` | `col_logs` | Actividad por fecha, colección y motor con errores/denegados. |
+
+## Simulación masiva
+
+La simulación cubre las 25 tablas de negocio y las cuatro colecciones mediante
+los endpoints `/simulation/*`. Cada job registra en `tb_logs` y `col_logs`:
+
+| Etapa | Tablas/colecciones | Endpoint |
+|---|---|---|
+| Usuarios | `db_users`, `tb_people` | `POST /simulation/users` |
+| Productos y categorías | `tb_products`, `tbd_products_users`, `tbd_products_categories`, `tbc_categories` | `POST /simulation/products` |
+| Pedidos y detalles | `tb_buyer_orders`, `tbd_order_items` | `POST /simulation/orders` |
+| Domicilios | `col_users_adress`, `tb_user_addresses` | `POST /simulation/addresses` |
+| Reseñas | `col_products_reviews` | `POST /simulation/reviews` |
+| Seguimiento | `col_shipment_tracking` | `POST /simulation/shipment-tracking` |
+| Coordinada | Todas las anteriores según cantidades | `POST /simulation/full` |
+
+`GET /simulation/statistics` reporta conteos SQL/NoSQL y referencias huérfanas
+entre motores.
+
+## Cobertura GraphQL
+
+| Operación | Motor | Regla |
+|---|---|---|
+| `getReviewsByProduct` | MongoDB (`col_products_reviews`) | Solo reseñas activas, filtro por calificación y paginación. |
+| `addReview` | MongoDB + validación PostgreSQL | JWT de la API, `user_id` del claim `sub`, producto/usuario activos, una reseña activa por usuario/producto. |
+| Auditoría | MongoDB (`col_logs`) | `engine: "graphql"`, actor, rol, `request_id`, resultado y error. |
+
+## Roles técnicos de base de datos
+
+| Motor | Cuenta/rol | Uso |
+|---|---|---|
+| PostgreSQL | `ecommerce_api` | API REST con privilegios de lectura/escritura sobre `ecommerce`. |
+| PostgreSQL | `graphql_reader` | Solo lectura para validar referencias desde GraphQL (`sql/05_graphql_reader.sql`). |
+| PostgreSQL | `ecommerce_readonly` | Reportes y consultas de solo lectura. |
+| MongoDB | `api_ecommerce` (`readWrite`) | API REST. |
+| MongoDB | `graphql_ecommerce` (`graphqlReviewsWriter`) | GraphQL: reseñas y `col_logs`. |
+| MongoDB | `reports_ecommerce` (`ecommerceReadOnly`) | Reportes. |
+
+## Trazabilidad de la evidencia
+
+| Requisito | Dónde se verifica |
+|---|---|
+| Matriz de tablas y colecciones | Este documento. |
+| Casos AU/SQL/NS/INT/GQL/SIM/LOG/VAL/VPS | `tests/cases.md`. |
+| Resultados automatizados | `tests/results/*.json`. |
+| Correlación de una escritura híbrida | `GET /logs/requests/{requestId}`. |
+| Persistencia tras reinicio | `docs/despliegue-vps.md`, sección VPS-02. |

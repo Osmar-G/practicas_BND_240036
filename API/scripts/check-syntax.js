@@ -6,7 +6,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
+const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const IGNORE = new Set(['node_modules', '.git', 'coverage', 'dist']);
@@ -33,7 +33,13 @@ for (const file of files) {
     if (file.endsWith('.json')) {
       JSON.parse(source);
     } else {
-      new vm.Script(source, { filename: relative });
+      // node --check respeta el package.json del directorio (type: module) y
+      // detecta si el archivo usa CommonJS o ESM.
+      const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+      if (result.status !== 0) {
+        const message = (result.stderr || result.stdout || 'Error de sintaxis').trim().split('\n').slice(-1)[0];
+        throw new Error(message);
+      }
     }
     checked += 1;
   } catch (error) {

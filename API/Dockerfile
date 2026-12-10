@@ -22,6 +22,9 @@ COPY --chown=node:node package.json package-lock.json ./
 COPY --chown=node:node src ./src
 COPY --chown=node:node sql ./sql
 COPY --chown=node:node scripts ./scripts
+# Tests de aceptacion: permiten ejecutar la bateria dentro del contenedor
+# (docker compose exec api node tests/run-all.js) sin instalar Node en el host.
+COPY --chown=node:node tests ./tests
 
 USER node
 EXPOSE 4000

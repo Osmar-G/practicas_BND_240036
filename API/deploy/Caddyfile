@@ -1,0 +1,30 @@
+# ============================================================================
+# Caddy en el host del VPS como terminador HTTPS para la API.
+#
+#   1. Instala Caddy en el VPS.
+#   2. Copia este archivo a /etc/caddy/Caddyfile (o incluyelo desde el).
+#   3. Crea el registro DNS A: api.proyectos-integradores-7b-itiid.tech -> IP
+#   4. sudo systemctl reload caddy
+#
+# Caddy obtiene el certificado Let's Encrypt automaticamente.
+# ============================================================================
+
+api.proyectos-integradores-7b-itiid.tech {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:40462
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/ecommerce-api.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "013f87aa-2604-40d6-b5fc-571b9f8d59ec",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\.archify\\architecture-arquitectura-hibrida-20261209-211642\\candidate.json",
+  "output": "C:\\Users\\osmar\\Documents\\practicas_BND_240036\\Manual_VPS_API_Hibrida\\docs\\archify\\arquitectura-hibrida.html",
+  "specification": {
+    "sha256": "78d0fbbea216c28d88c01ce5365fb198b4fec030b3b3df53e1028ff5079f82fb",
+    "bytes": 4974
+  },
+  "artifact": {
+    "sha256": "12884e6fdd329238bdbeea36f8fe0239b9c5f737e75640d6bbb0c781fa27e884",
+    "bytes": 828751
+  }
+}

@@ -106,7 +106,8 @@ const specs = {
     { name: 'Lista de deseos', description: 'Productos favoritos del usuario' },
     { name: 'Metodos de pago', description: 'Metodos guardados por el usuario' },
     { name: 'Catalogos', description: 'Roles, estados y tipos de pago' },
-    { name: 'Bitacoras', description: 'Consulta de auditoria SQL y NoSQL (solo staff)' }
+    { name: 'Bitacoras', description: 'Consulta de auditoria SQL y NoSQL (solo staff)' },
+    { name: 'Simulacion', description: 'Generacion masiva de datos sinteticos (solo superadmin)' }
   ],
   paths: {
     '/health': {
@@ -985,6 +986,96 @@ const specs = {
         parameters: [queryParam('from', 'Desde ISO 8601', { type: 'string', format: 'date-time' }), queryParam('to', 'Hasta ISO 8601', { type: 'string', format: 'date-time' })],
         responses: { 200: ok({ type: 'object', properties: { sql: { type: 'array' }, nosql: { type: 'array' }, generated_at: { type: 'string' } } }), ...errors(401, 403) }
       }
+    },
+
+    '/api/v1/simulation/users': {
+      post: {
+        tags: ['Simulacion'],
+        summary: 'Generar usuarios y personas sinteticas (superadmin)',
+        security: authed,
+        requestBody: jsonBody({ allOf: [ref('SimulationRequest')], required: ['count'] }, { count: 25, role: 'buyer', seed: 42, batchSize: 100 }),
+        responses: { 201: ok(ref('SimulationJob')), ...errors(401, 403, 422) }
+      }
+    },
+    '/api/v1/simulation/products': {
+      post: {
+        tags: ['Simulacion'],
+        summary: 'Generar productos, categoria y vendedor (superadmin)',
+        security: authed,
+        requestBody: jsonBody({ allOf: [ref('SimulationRequest')], required: ['count'] }, { count: 50, seed: 42, batchSize: 100 }),
+        responses: { 201: ok(ref('SimulationJob')), ...errors(401, 403, 422) }
+      }
+    },
+    '/api/v1/simulation/orders': {
+      post: {
+        tags: ['Simulacion'],
+        summary: 'Generar pedidos, detalles e importes congruentes (superadmin)',
+        security: authed,
+        requestBody: jsonBody({ allOf: [ref('SimulationRequest')], required: ['count'] }, { count: 80, seed: 42, batchSize: 100 }),
+        responses: { 201: ok(ref('SimulationJob')), ...errors(401, 403, 422) }
+      }
+    },
+    '/api/v1/simulation/addresses': {
+      post: {
+        tags: ['Simulacion'],
+        summary: 'Generar domicilios MongoDB con espejo SQL (superadmin)',
+        security: authed,
+        requestBody: jsonBody({ allOf: [ref('SimulationRequest')], required: ['count'] }, { count: 40, seed: 42, batchSize: 100 }),
+        responses: { 201: ok(ref('SimulationJob')), ...errors(401, 403, 422, 503) }
+      }
+    },
+    '/api/v1/simulation/reviews': {
+      post: {
+        tags: ['Simulacion'],
+        summary: 'Generar resenas MongoDB vinculadas a usuarios y productos (superadmin)',
+        security: authed,
+        requestBody: jsonBody({ allOf: [ref('SimulationRequest')], required: ['count'] }, { count: 60, seed: 42, batchSize: 100 }),
+        responses: { 201: ok(ref('SimulationJob')), ...errors(401, 403, 422, 503) }
+      }
+    },
+    '/api/v1/simulation/shipment-tracking': {
+      post: {
+        tags: ['Simulacion'],
+        summary: 'Generar seguimientos cronologicos en MongoDB (superadmin)',
+        security: authed,
+        requestBody: jsonBody({ allOf: [ref('SimulationRequest')], required: ['count'] }, { count: 30, seed: 42, batchSize: 100 }),
+        responses: { 201: ok(ref('SimulationJob')), ...errors(401, 403, 422, 503) }
+      }
+    },
+    '/api/v1/simulation/full': {
+      post: {
+        tags: ['Simulacion'],
+        summary: 'Simulacion coordinada de todos los recursos (superadmin)',
+        security: authed,
+        requestBody: jsonBody(ref('SimulationFullRequest'), {
+          users: 100,
+          products: 60,
+          orders: 120,
+          addresses: 80,
+          reviews: 90,
+          tracking: 70,
+          seed: 42,
+          batchSize: 100
+        }),
+        responses: { 201: ok(ref('SimulationJob')), ...errors(401, 403, 422, 503) }
+      }
+    },
+    '/api/v1/simulation/jobs/{id}': {
+      get: {
+        tags: ['Simulacion'],
+        summary: 'Consultar el resultado de una simulacion (superadmin)',
+        security: authed,
+        parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', example: 'sim-lz4k2-9f1d2c3b' } }],
+        responses: { 200: ok(ref('SimulationJob')), ...errors(401, 403, 404) }
+      }
+    },
+    '/api/v1/simulation/statistics': {
+      get: {
+        tags: ['Simulacion'],
+        summary: 'Totales, distribucion y referencias invalidas (superadmin)',
+        security: authed,
+        responses: { 200: ok(ref('SimulationStatistics')), ...errors(401, 403) }
+      }
     }
   },
   components: {
@@ -1656,6 +1747,88 @@ const specs = {
           operation: { type: 'string' },
           outcome: { type: 'string' },
           occurred_at: { type: 'string', format: 'date-time' }
+        }
+      },
+      SimulationRequest: {
+        type: 'object',
+        properties: {
+          count: { type: 'integer', minimum: 1, maximum: 5000, example: 25 },
+          role: { type: 'string', enum: ['admin', 'seller', 'buyer', 'support', 'common'] },
+          status: { type: 'boolean', default: true },
+          seed: { type: 'integer', minimum: 0, maximum: 2147483647, description: 'Semilla reproducible' },
+          batchSize: { type: 'integer', minimum: 1, maximum: 500, default: 100 }
+        }
+      },
+      SimulationFullRequest: {
+        type: 'object',
+        properties: {
+          users: { type: 'integer', minimum: 0, maximum: 5000, default: 0 },
+          products: { type: 'integer', minimum: 0, maximum: 5000, default: 0 },
+          orders: { type: 'integer', minimum: 0, maximum: 5000, default: 0 },
+          addresses: { type: 'integer', minimum: 0, maximum: 5000, default: 0 },
+          reviews: { type: 'integer', minimum: 0, maximum: 5000, default: 0 },
+          tracking: { type: 'integer', minimum: 0, maximum: 5000, default: 0 },
+          seed: { type: 'integer', minimum: 0, maximum: 2147483647 },
+          batchSize: { type: 'integer', minimum: 1, maximum: 500, default: 100 }
+        }
+      },
+      SimulationJob: {
+        type: 'object',
+        properties: {
+          job_id: { type: 'string', example: 'sim-lz4k2-9f1d2c3b' },
+          type: { type: 'string', example: 'full' },
+          status: { type: 'string', enum: ['RUNNING', 'SUCCESS', 'ERROR'] },
+          actor_id: { type: 'integer' },
+          actor_role: { type: 'string', example: 'superadmin' },
+          seed: { type: 'integer' },
+          requested: { type: 'object', additionalProperties: true },
+          created: {
+            type: 'object',
+            additionalProperties: true,
+            example: { users: 100, products: 60, orders: 120, addresses: 80, reviews: 90, shipment_tracking: 70 }
+          },
+          error: {
+            type: 'object',
+            nullable: true,
+            properties: { code: { type: 'string' }, message: { type: 'string' } }
+          },
+          started_at: { type: 'string', format: 'date-time' },
+          finished_at: { type: 'string', format: 'date-time', nullable: true },
+          duration_ms: { type: 'integer' }
+        }
+      },
+      SimulationStatistics: {
+        type: 'object',
+        properties: {
+          generated_at: { type: 'string', format: 'date-time' },
+          sql: {
+            type: 'object',
+            properties: {
+              users: { type: 'integer' },
+              users_by_role: { type: 'object', additionalProperties: { type: 'integer' } },
+              products: { type: 'integer' },
+              stock_units: { type: 'integer' },
+              categories: { type: 'integer' },
+              orders: { type: 'integer' },
+              orders_by_status: { type: 'object', additionalProperties: { type: 'integer' } },
+              order_items: { type: 'integer' },
+              address_mirrors: { type: 'integer' },
+              audit_events: { type: 'integer' }
+            }
+          },
+          nosql: {
+            type: 'object',
+            properties: {
+              status: { type: 'string', enum: ['up', 'unavailable'] },
+              addresses: { type: 'integer' },
+              reviews: { type: 'integer' },
+              shipment_tracking: { type: 'integer' },
+              logs: { type: 'integer' },
+              warning: { type: 'string' }
+            }
+          },
+          invalid_references: { type: 'object', additionalProperties: { type: 'integer' } },
+          jobs: { type: 'array', items: ref('SimulationJob') }
         }
       }
     }

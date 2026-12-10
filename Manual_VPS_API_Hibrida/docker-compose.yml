@@ -1,0 +1,60 @@
+# ============================================================================
+# API REST hibrida E-Commerce · despliegue en el VPS existente (Unidad 3).
+#
+# Este compose SOLO levanta la API. PostgreSQL y MongoDB ya existen en el VPS
+# (Unidades 1 y 2); la API se conecta a sus puertos publicados. No se crean
+# bases, volumenes ni contenedores nuevos de datos.
+#
+#   1. cp .env.example .env    (Windows: Copy-Item .env.example .env)
+#   2. edita .env con secretos y credenciales reales
+#   3. docker compose config --quiet
+#   4. docker compose up -d --build
+#   5. docker compose ps
+#
+# El contexto de construccion es ./api. El compose de desarrollo completo
+# (API + PostgreSQL + MongoDB) vive en ./api/docker-compose.yml.
+# ============================================================================
+name: ecommerce-hybrid-api-vps
+
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    image: ${API_IMAGE:-ecommerce-hybrid-api:1.0.0}
+    container_name: ${API_CONTAINER_NAME:-ecommerce_api_vps}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+    ports:
+      # Puerto publico de la API; el proxy inverso (Caddy/Nginx) apunta aqui.
+      - "${API_HOST_PORT:-40462}:4000"
+    extra_hosts:
+      # Permite llegar a los puertos publicados por los otros contenedores.
+      # TODO(VPS): si se exige red interna por nombres de servicio, levanta con
+      # `docker compose -f docker-compose.yml -f docker-compose.internal.yml up -d --build`
+      # y cambia POSTGRES_HOST/MONGO_URI en .env (ver docs/despliegue-vps.md).
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then((r) => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

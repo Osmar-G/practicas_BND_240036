@@ -1,0 +1,26 @@
+# Dependencias y artefactos de Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Variables de entorno y secretos (solo se versionan las plantillas)
+.env
+.env.*
+!.env.example
+!.env.vps.example
+
+# Cobertura, builds y editores
+coverage/
+dist/
+build/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Archivos generados localmente
+*.pdf.tmp
